@@ -1,0 +1,73 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync web app (root index.html) into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/index.html
+          cmp index.html android/app/src/main/assets/index.html
+          echo "index.html synced: $(wc -c < android/app/src/main/assets/index.html) bytes"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Copy APK as halmoni-phonics.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk halmoni-phonics.apk
+          ls -lh halmoni-phonics.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: halmoni-phonics-apk
+          path: halmoni-phonics.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release (v1.0.0)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 할머니 영어 첫걸음 v1.0.0
+          make_latest: true
+          body: |
+            할머니 영어 첫걸음 — 안드로이드 APK (자동 빌드)
+
+            - 다운로드: `halmoni-phonics.apk`
+            - 설치 후 홈 화면의 **할머니 영어 첫걸음** 아이콘을 눌러 실행하세요.
+            - 설치 시 "출처를 알 수 없는 앱 설치 허용"을 한 번 켜야 합니다.
+            - 웹 버전: https://sunstar04.github.io/halmoni-phonics/
+          files: halmoni-phonics.apk
+          fail_on_unmatched_files: true
