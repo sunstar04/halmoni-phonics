@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>할머니 영어 첫걸음</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --border: #E6DFD1;
+      --text: #1F2421;
+      --muted: #666B68;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --accent: #059669;
+      --accent-soft: #ECFDF5;
+      --warm: #FEF3C7;
+      --warm-border: #F59E0B;
+      --scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: calc(18px * var(--scale));
+      line-height: 1.4;
+      padding-bottom: 100px;
+    }
+
+    body.large-text {
+      --scale: 1.18;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: calc(22px * var(--scale));
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    .size-btn {
+      background: var(--warm);
+      border: 2px solid var(--warm-border);
+      color: #78350F;
+      font-weight: 800;
+      font-size: calc(16px * var(--scale));
+      padding: 8px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hint-box {
+      background: var(--accent-soft);
+      border: 2px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: calc(16px * var(--scale));
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* A-Z Quick Jump Strip */
+    .alpha-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+
+    .jump-btn {
+      min-width: calc(38px * var(--scale));
+      height: calc(38px * var(--scale));
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: calc(16px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .jump-btn.vowel {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    .jump-btn:active {
+      background: #EFF6FF;
+      border-color: var(--primary);
+    }
+
+    .alpha-card {
+      scroll-margin-top: 84px;
+    }
+
+    .alpha-card.vowel-card {
+      border-color: #FCD34D;
+      background: #FFFEF7;
+    }
+
+    /* A-Z Grid (unused legacy removed) */
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 360px) {
+      .alpha-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .alpha-tile {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #E6DFD1;
+      transition: transform 0.08s ease;
+    }
+
+    .alpha-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E6DFD1;
+      background: #EFF6FF;
+      border-color: var(--primary);
+    }
+
+    .alpha-tile.vowel {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      box-shadow: 0 3px 0 #FCD34D;
+    }
+
+    .alpha-tile .letters {
+      font-size: calc(28px * var(--scale));
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .alpha-tile .ko-name {
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Single Letter Detail View */
+    .detail-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 6px 0 #EFEAE0;
+    }
+
+    .back-btn {
+      width: 100%;
+      background: #F3F4F6;
+      border: 2px solid #D1D5DB;
+      color: #111827;
+      font-size: calc(18px * var(--scale));
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .big-letter {
+      font-size: calc(78px * var(--scale));
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      color: var(--primary-dark);
+      margin: 4px 0 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 800;
+      font-size: calc(15px * var(--scale));
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .info-row {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .info-label {
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .info-value {
+      font-size: calc(23px * var(--scale));
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .speak-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .btn-speak {
+      border: none;
+      border-radius: 18px;
+      padding: 16px 10px;
+      font-size: calc(19px * var(--scale));
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .btn-normal {
+      background: var(--primary);
+      box-shadow: 0 4px 0 #1E40AF;
+    }
+
+    .btn-slow {
+      background: var(--accent);
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    .btn-speak:active {
+      transform: translateY(2px);
+    }
+
+    .example-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .example-card {
+      background: #FFFBEB;
+      border: 2.5px solid #FDE68A;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .example-card:active {
+      background: #FEF3C7;
+    }
+
+    .ex-word {
+      font-size: calc(26px * var(--scale));
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: 0.5px;
+    }
+
+    .ex-sub {
+      font-size: calc(18px * var(--scale));
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 2px;
+    }
+
+    .ex-play {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .word-icon {
+      width: calc(68px * var(--scale));
+      height: calc(68px * var(--scale));
+      border-radius: 18px;
+      background: #FFF9EE;
+      border: 2px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(36px * var(--scale));
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+      padding: 6px;
+    }
+
+    .word-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .word-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .example-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .example-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .bd-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed #FCD34D;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bd-box.word-tab {
+      border-top-color: #E5E7EB;
+      margin-bottom: 12px;
+    }
+
+    .bd-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: calc(16px * var(--scale));
+      line-height: 1.35;
+      color: #374151;
+    }
+
+    .bd-key {
+      min-width: 52px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      background: #EFF6FF;
+      border-radius: 8px;
+      padding: 2px 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .bd-val {
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .bd-note {
+      font-weight: 600;
+      color: #4B5563;
+      margin-left: 4px;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .nav-btn {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: calc(19px * var(--scale));
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Phonics & Words Lists */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 0 #EFEAE0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-symbol {
+      font-size: calc(32px * var(--scale));
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .item-ko {
+      font-size: calc(20px * var(--scale));
+      font-weight: 800;
+      color: #065F46;
+      background: #ECFDF5;
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .item-desc {
+      margin: 8px 0 12px;
+      font-size: calc(17px * var(--scale));
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .item-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .item-btns button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    /* Wordbook Tab (4th tab) */
+    .wb-layout {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .wb-rail {
+      position: sticky;
+      top: 76px;
+      width: calc(44px * var(--scale));
+      max-height: calc(100vh - 165px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px 2px 12px;
+      flex-shrink: 0;
+      scrollbar-width: thin;
+      background: rgba(255, 253, 247, 0.96);
+      border-radius: 14px;
+    }
+
+    .wb-rail-btn {
+      width: 100%;
+      min-height: calc(34px * var(--scale));
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      font-size: calc(15px * var(--scale));
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .wb-rail-btn:active {
+      background: #EFF6FF;
+      border-color: var(--primary);
+    }
+
+    .wb-rail-btn.empty {
+      opacity: 0.35;
+      color: var(--muted);
+    }
+
+    .wb-list {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wb-section-header {
+      scroll-margin-top: 84px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: calc(22px * var(--scale));
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 14px;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .wb-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 12px;
+      box-shadow: 0 3px 0 #EFEAE0;
+    }
+
+    .wb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wb-card .ex-word {
+      font-size: calc(22px * var(--scale));
+    }
+
+    .wb-card .word-icon {
+      width: calc(52px * var(--scale));
+      height: calc(52px * var(--scale));
+      font-size: calc(28px * var(--scale));
+      border-radius: 14px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .tab-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      border-radius: 16px;
+      padding: 10px 6px;
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #EFF6FF;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Quiz Styles */
+    .quiz-menu-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 5px 0 #EFEAE0;
+    }
+
+    .quiz-label {
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 0 8px;
+    }
+
+    .quiz-diff-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .diff-btn {
+      background: #F9FAFB;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: calc(18px * var(--scale));
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .diff-btn.active {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .mode-btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 12px;
+      font-size: calc(20px * var(--scale));
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mode-btn small {
+      font-size: calc(15px * var(--scale));
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .mode-en { background: var(--primary); box-shadow: 0 4px 0 #1E40AF; }
+    .mode-ko { background: var(--accent); box-shadow: 0 4px 0 #047857; }
+
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-pill {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: calc(16px * var(--scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .quiz-pill.streak {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .quiz-question-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 6px 0 #EFEAE0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-icon-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 12px;
+    }
+
+    .quiz-icon-wrap .word-icon {
+      width: calc(96px * var(--scale));
+      height: calc(96px * var(--scale));
+      font-size: calc(52px * var(--scale));
+      border-radius: 24px;
+    }
+
+    .quiz-prompt {
+      font-size: calc(44px * var(--scale));
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      margin: 2px 0 6px;
+    }
+
+    .quiz-meaning {
+      display: inline-block;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 2px solid #A7F3D0;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: calc(20px * var(--scale));
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .opt-btn {
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 10px;
+      font-size: calc(22px * var(--scale));
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #E6DFD1;
+      transition: transform 0.08s ease;
+    }
+
+    .opt-btn:active {
+      transform: translateY(2px);
+    }
+
+    .opt-btn.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .opt-btn.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+      box-shadow: 0 4px 0 #B91C1C;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: calc(19px * var(--scale));
+      font-weight: 800;
+    }
+
+    .quiz-feedback.ok {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .quiz-feedback.no {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .next-q-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: calc(21px * var(--scale));
+      font-weight: 900;
+      box-shadow: 0 4px 0 #1E40AF;
+      cursor: pointer;
+    }
+
+    .celebrate-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: linear-gradient(135deg, #F59E0B, #EC4899);
+      color: #FFFFFF;
+      font-size: calc(22px * var(--scale));
+      font-weight: 900;
+      padding: 14px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      white-space: nowrap;
+      animation: popBounce 0.45s ease;
+    }
+
+    @keyframes popBounce {
+      0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
+      65% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 55;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    .result-score {
+      font-size: calc(56px * var(--scale));
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 8px 0 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="app-title">할머니 영어 첫걸음</h1>
+    <button id="toggleSizeBtn" class="size-btn" type="button">글자 크게</button>
+  </header>
+
+  <main>
+    <!-- TAB 1: ALPHABET -->
+    <section id="tab-alpha">
+      <div class="hint-box">아래로 천천히 내리시며 보세요 · 위 글자를 누르면 바로 이동해요 (노란색은 모음)</div>
+      <div id="alphaJump" class="alpha-jump"></div>
+      <div id="alphaList" class="stack-list"></div>
+    </section>
+
+    <!-- TAB 2: PHONICS -->
+    <section id="tab-phonics" class="hidden">
+      <div class="hint-box">자주 나오는 두 글자 소리 조합을 눌러 들어 보세요</div>
+      <div id="phonicsList" class="stack-list"></div>
+    </section>
+
+    <!-- TAB 3: WORDBOOK (A-Z 540 WORDS) -->
+    <section id="tab-wordbook" class="hidden">
+      <div class="hint-box">왼쪽 A~Z를 누르면 그 글자로 이동해요 · 그냥 아래로 쭉 내려도 돼요</div>
+      <div class="wb-layout">
+        <div id="wbRail" class="wb-rail" aria-label="알파벳 바로가기"></div>
+        <div id="wbList" class="wb-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div id="quiz-menu-view">
+        <div class="hint-box">할머니께서 편하신 쪽을 골라 10문제씩 재미있게 풀어 보세요!</div>
+        <div class="quiz-menu-card">
+          <div class="quiz-label">1. 난이도 고르기</div>
+          <div class="quiz-diff-row" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" class="diff-btn active" data-diff="easy">쉬움</button>
+            <button type="button" class="diff-btn" data-diff="normal">보통</button>
+            <button type="button" class="diff-btn" data-diff="hard">도전</button>
+          </div>
+
+          <div class="quiz-label">2. 퀴즈 방식 고르기</div>
+          <button type="button" id="startEnToKoBtn" class="mode-btn mode-en">
+            <span>🔤 영어 보고 한글 발음 맞추기</span>
+            <small>예: APPLE (사과) → '애플' 고르기</small>
+          </button>
+          <button type="button" id="startKoToEnBtn" class="mode-btn mode-ko">
+            <span>🇰🇷 한글 발음 보고 영어 맞추기</span>
+            <small>예: 애플 (사과) → 'APPLE' 고르기</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-play-view" class="hidden">
+        <div class="quiz-top-bar">
+          <button type="button" id="quizQuitBtn" class="quiz-pill" style="cursor:pointer;">← 메뉴</button>
+          <div id="quizProgress" class="quiz-pill">1 / 10</div>
+          <div id="quizStreak" class="quiz-pill streak">🔥 0연속</div>
+        </div>
+
+        <div class="quiz-question-card">
+          <div id="quizIcon" class="quiz-icon-wrap"></div>
+          <div id="quizPrompt" class="quiz-prompt">APPLE</div>
+          <div><span id="quizMeaning" class="quiz-meaning">뜻: 사과</span></div>
+
+          <div id="quizSpeakRow" class="speak-row hidden" style="margin:12px 0 4px;">
+            <button type="button" id="quizSpeakNormal" class="btn-speak btn-normal">🔊 다시 듣기</button>
+            <button type="button" id="quizSpeakSlow" class="btn-speak btn-slow">🐢 천천히</button>
+          </div>
+
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="quiz-feedback hidden"></div>
+          <div id="quizBreakdown" class="hidden" style="text-align:left;"></div>
+          <button type="button" id="quizNextBtn" class="next-q-btn hidden">다음 문제 ▶</button>
+        </div>
+      </div>
+
+      <div id="quiz-result-view" class="hidden">
+        <div class="quiz-question-card">
+          <div style="font-size:calc(44px * var(--scale));">🎉</div>
+          <h2 style="margin:4px 0; font-size:calc(26px * var(--scale)); font-weight:900;">10문제 완료!</h2>
+          <div id="resultAccuracy" class="result-score">80%</div>
+          <div id="resultDetail" style="font-size:calc(19px * var(--scale)); font-weight:700; color:var(--muted); margin-bottom:18px;">10문제 중 8개 맞히셨어요 · 최고 5연속!</div>
+          <button type="button" id="quizContinueBtn" class="next-q-btn" style="background:var(--accent); box-shadow:0 4px 0 #047857;">이어서 10문제 더 풀기 ▶</button>
+          <button type="button" id="quizMenuAgainBtn" class="nav-btn" style="width:100%; margin-top:10px;">다른 모드 고르기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="tab-btn active" data-tab="alpha" type="button">알파벳</button>
+    <button class="tab-btn" data-tab="phonics" type="button">파닉스</button>
+    <button class="tab-btn" data-tab="wordbook" type="button">단어장</button>
+    <button class="tab-btn" data-tab="quiz" type="button">퀴즈</button>
+  </nav>
+
+  <script>
+    const ALPHABET = [
+      { ch: "A", lo: "a", name: "에이", sound: "애 / 아", vowel: true, speak: "A", ex: [{ w: "APPLE", ko: "애플", mean: "사과" }, { w: "BAG", ko: "백", mean: "가방" }] },
+      { ch: "B", lo: "b", name: "비", sound: "ㅂ 소리", vowel: false, speak: "B", ex: [{ w: "BAG", ko: "백", mean: "가방" }, { w: "BUS", ko: "버스", mean: "버스" }] },
+      { ch: "C", lo: "c", name: "씨", sound: "ㅋ / ㅅ 소리", vowel: false, speak: "C", ex: [{ w: "CAT", ko: "캣", mean: "고양이" }, { w: "CUP", ko: "컵", mean: "컵" }] },
+      { ch: "D", lo: "d", name: "디", sound: "ㄷ 소리", vowel: false, speak: "D", ex: [{ w: "DOG", ko: "도그", mean: "강아지" }, { w: "DOOR", ko: "도어", mean: "문" }] },
+      { ch: "E", lo: "e", name: "이", sound: "에 / (끝에서 묵음)", vowel: true, speak: "E", ex: [{ w: "EGG", ko: "에그", mean: "달걀" }, { w: "BED", ko: "베드", mean: "침대" }] },
+      { ch: "F", lo: "f", name: "에프", sound: "ㅍ(아랫입술 살짝 깨물기)", vowel: false, speak: "F", ex: [{ w: "FAN", ko: "팬", mean: "선풍기" }, { w: "FISH", ko: "피쉬", mean: "물고기" }] },
+      { ch: "G", lo: "g", name: "지", sound: "ㄱ / ㅈ 소리", vowel: false, speak: "G", ex: [{ w: "GATE", ko: "게이트", mean: "대문" }, { w: "GOOD", ko: "굿", mean: "좋다" }] },
+      { ch: "H", lo: "h", name: "에이치", sound: "ㅎ 소리", vowel: false, speak: "H", ex: [{ w: "HAT", ko: "햇", mean: "모자" }, { w: "HOME", ko: "홈", mean: "집" }] },
+      { ch: "I", lo: "i", name: "아이", sound: "이 / 아이", vowel: true, speak: "I", ex: [{ w: "INK", ko: "잉크", mean: "잉크" }, { w: "MILK", ko: "밀크", mean: "우유" }] },
+      { ch: "J", lo: "j", name: "제이", sound: "ㅈ 소리", vowel: false, speak: "J", ex: [{ w: "JAM", ko: "잼", mean: "잼" }, { w: "JUICE", ko: "주스", mean: "주스" }] },
+      { ch: "K", lo: "k", name: "케이", sound: "ㅋ 소리", vowel: false, speak: "K", ex: [{ w: "KEY", ko: "키", mean: "열쇠" }, { w: "KIDS", ko: "키즈", mean: "아이들" }] },
+      { ch: "L", lo: "l", name: "엘", sound: "ㄹ(혀를 윗니 뒤에)", vowel: false, speak: "L", ex: [{ w: "LOVE", ko: "러브", mean: "사랑" }, { w: "LEG", ko: "레그", mean: "다리" }] },
+      { ch: "M", lo: "m", name: "엠", sound: "ㅁ 소리", vowel: false, speak: "M", ex: [{ w: "MAP", ko: "맵", mean: "지도" }, { w: "MOM", ko: "맘", mean: "엄마" }] },
+      { ch: "N", lo: "n", name: "엔", sound: "ㄴ 소리", vowel: false, speak: "N", ex: [{ w: "NAME", ko: "네임", mean: "이름" }, { w: "NET", ko: "넷", mean: "그물" }] },
+      { ch: "O", lo: "o", name: "오", sound: "오 / 아", vowel: true, speak: "O", ex: [{ w: "OK", ko: "오케이", mean: "좋아요" }, { w: "OPEN", ko: "오픈", mean: "열다" }] },
+      { ch: "P", lo: "p", name: "피", sound: "ㅍ 소리", vowel: false, speak: "P", ex: [{ w: "PEN", ko: "펜", mean: "볼펜" }, { w: "PARK", ko: "파크", mean: "공원" }] },
+      { ch: "Q", lo: "q", name: "큐", sound: "ㅋ(뒤에 u가 같이 옴)", vowel: false, speak: "Q", ex: [{ w: "QUIZ", ko: "퀴즈", mean: "퀴즈" }, { w: "QUEEN", ko: "퀸", mean: "여왕" }] },
+      { ch: "R", lo: "r", name: "알", sound: "ㄹ(혀를 안으로 말기)", vowel: false, speak: "R", ex: [{ w: "RED", ko: "레드", mean: "빨간색" }, { w: "RAIN", ko: "레인", mean: "비" }] },
+      { ch: "S", lo: "s", name: "에스", sound: "ㅅ / ㅆ 소리", vowel: false, speak: "S", ex: [{ w: "SUN", ko: "선", mean: "해" }, { w: "STOP", ko: "스톱", mean: "멈춤" }] },
+      { ch: "T", lo: "t", name: "티", sound: "ㅌ 소리", vowel: false, speak: "T", ex: [{ w: "TEA", ko: "티", mean: "차(음료)" }, { w: "TIME", ko: "타임", mean: "시간" }] },
+      { ch: "U", lo: "u", name: "유", sound: "어 / 우 / 유", vowel: true, speak: "U", ex: [{ w: "UP", ko: "업", mean: "위" }, { w: "CUP", ko: "컵", mean: "컵" }] },
+      { ch: "V", lo: "v", name: "브이", sound: "ㅂ(아랫입술 살짝 떨며)", vowel: false, speak: "V", ex: [{ w: "VAN", ko: "밴", mean: "승합차" }, { w: "VERY", ko: "베리", mean: "매우" }] },
+      { ch: "W", lo: "w", name: "더블유", sound: "우 + 모음 소리", vowel: false, speak: "W", ex: [{ w: "WATER", ko: "워터", mean: "물" }, { w: "WIN", ko: "윈", mean: "이기다" }] },
+      { ch: "X", lo: "x", name: "엑스", sound: "ㅋ+ㅅ 소리", vowel: false, speak: "X", ex: [{ w: "BOX", ko: "박스", mean: "상자" }, { w: "SIX", ko: "식스", mean: "숫자 6" }] },
+      { ch: "Y", lo: "y", name: "와이", sound: "이 / 야·요", vowel: false, speak: "Y", ex: [{ w: "YES", ko: "예스", mean: "네" }, { w: "YOU", ko: "유", mean: "당신" }] },
+      { ch: "Z", lo: "z", name: "지 / 제트", sound: "ㅈ(울리는 소리)", vowel: false, speak: "Z", ex: [{ w: "ZERO", ko: "제로", mean: "숫자 0" }, { w: "ZOO", ko: "주", mean: "동물원" }] }
+    ];
+
+    const PHONICS = [
+      { sym: "ch", ko: "치 / ㅊ", desc: "두 글자가 만나면 ㅊ 소리가 나요", ex: [{ w: "CHAIR", ko: "체어", mean: "의자" }, { w: "CHEESE", ko: "치즈", mean: "치즈" }] },
+      { sym: "sh", ko: "쉬 / ㅅ", desc: "조용히 '쉬~' 하는 소리예요", ex: [{ w: "SHOP", ko: "샵", mean: "가게" }, { w: "FISH", ko: "피쉬", mean: "물고기" }] },
+      { sym: "th", ko: "ㄷ / ㅅ(혀끝)", desc: "혀끝을 윗니·아랫니 사이에 살짝 대고 소리 내요", ex: [{ w: "THANK", ko: "땡크", mean: "고맙다" }, { w: "THIS", ko: "디스", mean: "이것" }] },
+      { sym: "ph", ko: "ㅍ(f 소리)", desc: "p와 h가 만나면 ㅍ 소리가 나요", ex: [{ w: "PHONE", ko: "폰", mean: "전화기" }, { w: "PHOTO", ko: "포토", mean: "사진" }] },
+      { sym: "wh", ko: "우 / ㅎ", desc: "입술을 동그랗게 오므려 '우'로 시작해요", ex: [{ w: "WHALE", ko: "웨일", mean: "고래" }, { w: "WHEEL", ko: "휠", mean: "바퀴" }] },
+      { sym: "qu", ko: "쿠 / 퀘·퀴", desc: "q 뒤에는 항상 u가 따라와 '쿠+모음' 소리가 나요", ex: [{ w: "QUIZ", ko: "퀴즈", mean: "퀴즈" }, { w: "QUEEN", ko: "퀸", mean: "여왕" }] },
+      { sym: "ck", ko: "ㅋ(짧게)", desc: "c와 k가 나란히 오면 한 번만 짧게 'ㅋ' 소리", ex: [{ w: "CLOCK", ko: "클락", mean: "시계" }, { w: "DUCK", ko: "덕", mean: "오리" }] },
+      { sym: "ng", ko: "ㅇ(받침)", desc: "n과 g가 만나면 받침 '응(ㅇ)' 소리가 나요", ex: [{ w: "KING", ko: "킹", mean: "왕" }, { w: "RING", ko: "링", mean: "반지" }] },
+      { sym: "kn", ko: "ㄴ(k 묵음)", desc: "n 앞의 k는 소리 내지 않고 'ㄴ'만 읽어요", ex: [{ w: "KNEE", ko: "니", mean: "무릎" }, { w: "KNIFE", ko: "나이프", mean: "칼" }] },
+      { sym: "wr", ko: "ㄹ(w 묵음)", desc: "r 앞의 w는 소리 내지 않고 'ㄹ'만 읽어요", ex: [{ w: "WRITE", ko: "라이트", mean: "쓰다" }, { w: "WRONG", ko: "롱", mean: "틀리다" }] },
+      { sym: "bl", ko: "블", desc: "b(ㅂ)와 l(ㄹ)을 빠르게 이어 '블'처럼 읽어요", ex: [{ w: "BLUE", ko: "블루", mean: "파란색" }, { w: "BLACK", ko: "블랙", mean: "검은색" }] },
+      { sym: "br", ko: "브르", desc: "b(ㅂ)와 r(ㄹ)을 이어 '브+르' 소리 내요", ex: [{ w: "BREAD", ko: "브레드", mean: "빵" }, { w: "BRIDGE", ko: "브리지", mean: "다리" }] },
+      { sym: "cl", ko: "클", desc: "c(ㅋ)와 l(ㄹ)을 빠르게 이어 읽어요", ex: [{ w: "CLOUD", ko: "클라우드", mean: "구름" }, { w: "CLEAN", ko: "클린", mean: "깨끗하다" }] },
+      { sym: "cr", ko: "크르", desc: "c(ㅋ)와 r(ㄹ)을 이어 '크+르' 소리 내요", ex: [{ w: "CRAB", ko: "크랩", mean: "게" }, { w: "CROWN", ko: "크라운", mean: "왕관" }] },
+      { sym: "dr", ko: "드르", desc: "d(ㄷ)와 r(ㄹ)을 이어 '드+르' 소리 내요", ex: [{ w: "DRESS", ko: "드레스", mean: "원피스" }, { w: "DREAM", ko: "드림", mean: "꿈" }] },
+      { sym: "fl", ko: "플", desc: "f(ㅍ)와 l(ㄹ)을 빠르게 이어 읽어요", ex: [{ w: "FLAG", ko: "플래그", mean: "깃발" }, { w: "FLOWER", ko: "플라워", mean: "꽃" }] },
+      { sym: "fr", ko: "프르", desc: "f(ㅍ)와 r(ㄹ)을 이어 '프+르' 소리 내요", ex: [{ w: "FROG", ko: "프로그", mean: "개구리" }, { w: "FRUIT", ko: "프루트", mean: "과일" }] },
+      { sym: "gl", ko: "글", desc: "g(ㄱ)와 l(ㄹ)을 빠르게 이어 읽어요", ex: [{ w: "GLASS", ko: "글라스", mean: "유리컵" }, { w: "GLOVE", ko: "글러브", mean: "장갑" }] },
+      { sym: "gr", ko: "그르", desc: "g(ㄱ)와 r(ㄹ)을 이어 '그+르' 소리 내요", ex: [{ w: "GRAPE", ko: "그레이프", mean: "포도" }, { w: "GREEN", ko: "그린", mean: "초록색" }] },
+      { sym: "pl", ko: "플", desc: "p(ㅍ)와 l(ㄹ)을 빠르게 이어 읽어요", ex: [{ w: "PLANE", ko: "플레인", mean: "비행기" }, { w: "PLATE", ko: "플레이트", mean: "접시" }] },
+      { sym: "pr", ko: "프르", desc: "p(ㅍ)와 r(ㄹ)을 이어 '프+르' 소리 내요", ex: [{ w: "PRICE", ko: "프라이스", mean: "가격" }, { w: "PRINT", ko: "프린트", mean: "인쇄" }] },
+      { sym: "sk", ko: "스크 / 스ㅋ", desc: "s(스) 뒤에 k(ㅋ)가 이어져 '스끄'처럼 나요", ex: [{ w: "SKY", ko: "스카이", mean: "하늘" }, { w: "SKIRT", ko: "스커트", mean: "치마" }] },
+      { sym: "sl", ko: "슬", desc: "s(스) 뒤에 l(ㄹ)이 빠르게 이어져요", ex: [{ w: "SLEEP", ko: "슬립", mean: "잠자다" }, { w: "SLIDE", ko: "슬라이드", mean: "미끄럼틀" }] },
+      { sym: "sm", ko: "스ㅁ", desc: "s(스) 뒤에 m(ㅁ)이 부드럽게 이어져요", ex: [{ w: "SMILE", ko: "스마일", mean: "미소" }, { w: "SMOKE", ko: "스모크", mean: "연기" }] },
+      { sym: "sn", ko: "스ㄴ", desc: "s(스) 뒤에 n(ㄴ)이 이어져요", ex: [{ w: "SNOW", ko: "스노우", mean: "눈" }, { w: "SNACK", ko: "스낵", mean: "간식" }] },
+      { sym: "sp", ko: "스ㅍ(ㅃ)", desc: "s(스) 뒤에 p(ㅍ)가 오면 된소리 'ㅃ'처럼 들려요", ex: [{ w: "SPOON", ko: "스푼", mean: "숟가락" }, { w: "SPACE", ko: "스페이스", mean: "우주" }] },
+      { sym: "st", ko: "스ㅌ(ㄸ)", desc: "s(스) 뒤에 t(ㅌ)가 오면 된소리 'ㄸ'처럼 들려요", ex: [{ w: "STAR", ko: "스타", mean: "별" }, { w: "STOP", ko: "스톱", mean: "멈춤" }] },
+      { sym: "sw", ko: "스우", desc: "s(스) 뒤에 w(우)가 이어져요", ex: [{ w: "SWIM", ko: "스윔", mean: "수영하다" }, { w: "SWEET", ko: "스위트", mean: "달콤하다" }] },
+      { sym: "tr", ko: "트르", desc: "t(ㅌ)와 r(ㄹ)이 만나 '츠르/트르'처럼 들려요", ex: [{ w: "TREE", ko: "트리", mean: "나무" }, { w: "TRAIN", ko: "트레인", mean: "기차" }] },
+      { sym: "tw", ko: "트우", desc: "t(ㅌ)와 w(우)가 빠르게 이어져요", ex: [{ w: "TWO", ko: "투", mean: "숫자 2" }, { w: "TWINS", ko: "트윈스", mean: "쌍둥이" }] },
+      { sym: "oo", ko: "우 / 우~", desc: "길거나 짧은 '우' 소리가 나요", ex: [{ w: "BOOK", ko: "북", mean: "책" }, { w: "GOOD", ko: "굿", mean: "좋다" }] },
+      { sym: "ee", ko: "이~ (길게)", desc: "e가 두 개면 길게 '이~' 읽어요", ex: [{ w: "TREE", ko: "트리", mean: "나무" }, { w: "SLEEP", ko: "슬립", mean: "잠자다" }] },
+      { sym: "ea", ko: "이~ / 에", desc: "대부분 길게 '이~' 소리가 나요 (가끔 '에')", ex: [{ w: "TEA", ko: "티", mean: "차(음료)" }, { w: "BREAD", ko: "브레드", mean: "빵" }] },
+      { sym: "ai / ay", ko: "에이", desc: "두 모음이 합쳐져 알파벳 A 이름 '에이' 소리", ex: [{ w: "RAIN", ko: "레인", mean: "비" }, { w: "DAY", ko: "데이", mean: "낮·하루" }] },
+      { sym: "oa", ko: "오", desc: "o와 a가 만나 길게 '오' 소리", ex: [{ w: "BOAT", ko: "보트", mean: "작은 배" }, { w: "COAT", ko: "코트", mean: "외투" }] },
+      { sym: "ou / ow", ko: "아우 / 오", desc: "입을 벌렸다 오므리며 '아우' (가끔 '오')", ex: [{ w: "HOUSE", ko: "하우스", mean: "집" }, { w: "BOWL", ko: "볼", mean: "그릇" }] },
+      { sym: "ar", ko: "아~", desc: "a와 r이 만나 길게 '아~' 소리", ex: [{ w: "PARK", ko: "파크", mean: "공원" }, { w: "CAR", ko: "카", mean: "자동차" }] },
+      { sym: "er / ir", ko: "어", desc: "모음 뒤에 r이 오면 모두 부드러운 '어' 소리", ex: [{ w: "WATER", ko: "워터", mean: "물" }, { w: "BIRD", ko: "버드", mean: "새" }] },
+      { sym: "or", ko: "오~", desc: "o와 r이 만나 길게 '오~' 소리", ex: [{ w: "FORK", ko: "포크", mean: "포크" }, { w: "CORN", ko: "콘", mean: "옥수수" }] },
+      { sym: "a_e", ko: "에이", desc: "맨 끝 e는 소리 없이, 앞의 a를 '에이'로 읽어요", ex: [{ w: "GATE", ko: "게이트", mean: "대문" }, { w: "CAKE", ko: "케이크", mean: "케이크" }] },
+      { sym: "i_e", ko: "아이", desc: "맨 끝 e는 소리 없이, 앞의 i를 '아이'로 읽어요", ex: [{ w: "TIME", ko: "타임", mean: "시간" }, { w: "BIKE", ko: "바이크", mean: "자전거" }] },
+      { sym: "o_e", ko: "오", desc: "맨 끝 e는 소리 없이, 앞의 o를 '오'로 읽어요", ex: [{ w: "HOME", ko: "홈", mean: "집" }, { w: "ROSE", ko: "로즈", mean: "장미" }] },
+      { sym: "tion", ko: "션", desc: "단어 끝에 자주 나오는 t·i·o·n은 항상 '션' 소리", ex: [{ w: "STATION", ko: "스테이션", mean: "역·정거장" }, { w: "VACATION", ko: "베이케이션", mean: "휴가" }] }
+    ];
+
+    const WORD_BREAKDOWN = {
+      "APPLE": [
+        ["a", "애", "단어 맨 앞에서는 주로 '애' 소리"],
+        ["pp", "ㅍ", "같은 자음이 두 번 나오면 한 번만 짧게 'ㅍ' 소리"],
+        ["l", "ㄹ", "혀끝을 윗니 뒤에 살짝 대는 'ㄹ' 소리"],
+        ["e", "(소리 없음)", "끝의 e는 입을 벌려주지 않고 'l'을 '을'처럼 부드럽게 끝내 줘요"]
+      ],
+      "BAG": [
+        ["b", "ㅂ", "입술을 붙였다 떼는 'ㅂ'"],
+        ["a", "애", "입을 크게 벌려 '애'"],
+        ["g", "ㄱ", "목 뒤에서 짧게 'ㄱ' 받침"]
+      ],
+      "BUS": [
+        ["b", "ㅂ", "기본 ㅂ 소리"],
+        ["u", "어", "짧게 '어'"],
+        ["s", "스", "끝의 s는 '스'처럼 살짝"]
+      ],
+      "CAT": [
+        ["c", "ㅋ", "a·o·u 앞에서는 'ㅋ' 소리"],
+        ["a", "애", "입을 벌려 '애'"],
+        ["t", "ㅌ", "짧게 '트'"]
+      ],
+      "CUP": [
+        ["c", "ㅋ", "u 앞에서는 'ㅋ' 소리"],
+        ["u", "어", "짧게 '어'"],
+        ["p", "ㅍ", "입술을 톡 떼며 'ㅍ'"]
+      ],
+      "DOG": [
+        ["d", "ㄷ", "기본 ㄷ 소리"],
+        ["o", "오/아", "둥글게 '오' 또는 '아'"],
+        ["g", "그", "끝에 약하게 '그'"]
+      ],
+      "DOOR": [
+        ["d", "ㄷ", "기본 ㄷ 소리"],
+        ["oo", "오~", "r 앞이라 길게 '오~' 소리"],
+        ["r", "어", "끝의 r은 혀를 살짝 말아 여운"]
+      ],
+      "EGG": [
+        ["e", "에", "짧게 '에'"],
+        ["gg", "ㄱ", "같은 자음이 두 번 나와도 소리는 한 번만 '그'"]
+      ],
+      "BED": [
+        ["b", "ㅂ", "기본 ㅂ 소리"],
+        ["e", "에", "짧게 '에'"],
+        ["d", "드", "끝에 가볍게 '드'"]
+      ],
+      "FAN": [
+        ["f", "ㅍ", "아랫입술을 윗니에 살짝 닿게 해서 바람 'ㅍ'"],
+        ["a", "애", "크게 '애'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "FISH": [
+        ["f", "ㅍ", "입술 사이 바람 'ㅍ'"],
+        ["i", "이", "짧게 '이'"],
+        ["sh", "쉬", "s와 h가 합쳐져 조용히 '쉬'"]
+      ],
+      "GATE": [
+        ["g", "ㄱ", "기본 ㄱ 소리"],
+        ["a", "에이", "맨 끝 e 덕분에 자기 이름 '에이'로 읽어요"],
+        ["t", "ㅌ", "기본 ㅌ 소리"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 a만 '에이'로 바꿔 주는 표시"]
+      ],
+      "GOOD": [
+        ["g", "ㄱ", "기본 ㄱ 소리"],
+        ["oo", "우", "o가 두 개 만나 짧은 '우'"],
+        ["d", "드", "가볍게 '드'"]
+      ],
+      "HAT": [
+        ["h", "ㅎ", "숨 내쉬며 'ㅎ'"],
+        ["a", "애", "크게 '애'"],
+        ["t", "트", "짧게 '트'"]
+      ],
+      "HOME": [
+        ["h", "ㅎ", "기본 ㅎ 소리"],
+        ["o", "오", "맨 끝 e 덕분에 '오'로 길게 읽어요"],
+        ["m", "ㅁ", "받침 'ㅁ'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 o만 살려 줘요"]
+      ],
+      "INK": [
+        ["i", "이", "짧게 '이'"],
+        ["n", "ㅇ(ㄴ)", "k 앞에서는 '응(ㅇ)'처럼 나요"],
+        ["k", "크", "짧게 '크'"]
+      ],
+      "MILK": [
+        ["m", "ㅁ", "기본 ㅁ 소리"],
+        ["i", "이", "짧게 '이'"],
+        ["l", "ㄹ", "혀를 윗니 뒤에 대는 받침 'ㄹ'"],
+        ["k", "크", "끝에 짧게 '크'"]
+      ],
+      "JAM": [
+        ["j", "ㅈ", "기본 ㅈ 소리"],
+        ["a", "애", "크게 '애'"],
+        ["m", "ㅁ", "받침 'ㅁ'"]
+      ],
+      "JUICE": [
+        ["j", "ㅈ", "기본 ㅈ 소리"],
+        ["ui", "우~", "u와 i가 합쳐져 '우~' 소리"],
+        ["c", "스", "e 앞의 c는 'ㅋ' 대신 'ㅅ(스)' 소리"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 c를 부드러운 '스'로 바꿔 줘요"]
+      ],
+      "KEY": [
+        ["k", "ㅋ", "기본 ㅋ 소리"],
+        ["ey", "이~", "e와 y가 만나 길게 '이~'"]
+      ],
+      "KIDS": [
+        ["k", "ㅋ", "기본 ㅋ 소리"],
+        ["i", "이", "짧게 '이'"],
+        ["d", "ㄷ", "기본 ㄷ"],
+        ["s", "즈", "d 뒤의 s는 '즈'처럼 부드럽게"]
+      ],
+      "LOVE": [
+        ["l", "ㄹ", "혀끝을 윗니 뒤에 대는 'ㄹ'"],
+        ["o", "어", "예외적으로 '오' 대신 '어' 소리"],
+        ["v", "브", "아랫입술을 살짝 떨며 'ㅂ'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없어요 (v로 끝나는 단어에 습관처럼 붙어요)"]
+      ],
+      "LEG": [
+        ["l", "ㄹ", "기본 ㄹ 소리"],
+        ["e", "에", "짧게 '에'"],
+        ["g", "그", "끝에 약하게 '그'"]
+      ],
+      "MAP": [
+        ["m", "ㅁ", "입술을 붙였다 떼며 'ㅁ'"],
+        ["a", "애", "크게 '애'"],
+        ["p", "ㅍ", "짧게 'ㅍ' 받침"]
+      ],
+      "MOM": [
+        ["m", "ㅁ", "기본 ㅁ"],
+        ["o", "아", "미국 발음에선 '아'에 가까워요"],
+        ["m", "ㅁ", "받침 'ㅁ'"]
+      ],
+      "NAME": [
+        ["n", "ㄴ", "기본 ㄴ"],
+        ["a", "에이", "끝의 e 덕분에 자기 이름 '에이'"],
+        ["m", "ㅁ", "받침 'ㅁ'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 a를 '에이'로 만들어요"]
+      ],
+      "NET": [
+        ["n", "ㄴ", "기본 ㄴ"],
+        ["e", "에", "짧게 '에'"],
+        ["t", "트", "짧게 '트'"]
+      ],
+      "OK": [
+        ["o", "오", "알파벳 이름 그대로 '오'"],
+        ["k", "케이", "알파벳 이름 그대로 '케이'"]
+      ],
+      "OPEN": [
+        ["o", "오", "자기 이름 그대로 '오'"],
+        ["p", "ㅍ", "기본 ㅍ"],
+        ["e", "으/에", "약하게 지나가는 소리"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "PEN": [
+        ["p", "ㅍ", "기본 ㅍ"],
+        ["e", "에", "짧게 '에'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "PARK": [
+        ["p", "ㅍ", "기본 ㅍ"],
+        ["ar", "아~", "a와 r이 만나 길게 '아~'"],
+        ["k", "크", "짧게 '크'"]
+      ],
+      "QUIZ": [
+        ["qu", "퀘/퀴", "q 뒤에는 항상 u가 따라와 '쿠+모음' 소리"],
+        ["i", "이", "짧게 '이'"],
+        ["z", "즈", "울리는 '즈'"]
+      ],
+      "QUEEN": [
+        ["qu", "퀴", "q와 u가 합쳐져 '쿠' 소리"],
+        ["ee", "이~", "e가 두 개면 길게 '이~'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "RED": [
+        ["r", "ㄹ", "혀를 안쪽으로 살짝 말며 'ㄹ'"],
+        ["e", "에", "짧게 '에'"],
+        ["d", "드", "가볍게 '드'"]
+      ],
+      "RAIN": [
+        ["r", "ㄹ", "혀를 말며 'ㄹ'"],
+        ["ai", "에이", "a와 i가 합쳐져 '에이'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "SUN": [
+        ["s", "ㅅ", "기본 ㅅ"],
+        ["u", "어", "짧게 '어'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "STOP": [
+        ["s", "스", "가볍게 '스'"],
+        ["t", "ㅌ(ㄸ)", "s 뒤에서는 'ㄸ'처럼 들려요"],
+        ["o", "아/오", "짧게 '아' 또는 '오'"],
+        ["p", "ㅍ", "입술 닫으며 'ㅍ'"]
+      ],
+      "TEA": [
+        ["t", "ㅌ", "기본 ㅌ"],
+        ["ea", "이~", "e와 a가 합쳐져 길게 '이~'"]
+      ],
+      "TIME": [
+        ["t", "ㅌ", "기본 ㅌ"],
+        ["i", "아이", "끝의 e 덕분에 자기 이름 '아이'"],
+        ["m", "ㅁ", "받침 'ㅁ'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 i를 '아이'로 만들어요"]
+      ],
+      "UP": [
+        ["u", "어", "짧게 '어'"],
+        ["p", "ㅍ", "짧게 'ㅍ'"]
+      ],
+      "VAN": [
+        ["v", "ㅂ", "아랫입술 살짝 떨며 'ㅂ'"],
+        ["a", "애", "크게 '애'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "VERY": [
+        ["v", "ㅂ", "아랫입술 살짝 떨며 'ㅂ'"],
+        ["e", "에", "짧게 '에'"],
+        ["r", "ㄹ", "혀를 살짝 말며 'ㄹ'"],
+        ["y", "이", "단어 끝 y는 '이' 소리"]
+      ],
+      "WATER": [
+        ["w", "우", "입을 오므리고 '우'로 시작"],
+        ["a", "어/오", "w 뒤라 '워'처럼 들려요"],
+        ["t", "ㅌ/ㄹ", "미국식으론 부드럽게 'ㄹ'처럼 발음해요"],
+        ["er", "어", "끝의 er은 항상 '어' 소리"]
+      ],
+      "WIN": [
+        ["w", "우", "입 오므려 '우'"],
+        ["i", "이", "짧게 '이'"],
+        ["n", "ㄴ", "받침 'ㄴ'"]
+      ],
+      "BOX": [
+        ["b", "ㅂ", "기본 ㅂ"],
+        ["o", "아/오", "짧게 '아' 또는 '오'"],
+        ["x", "ㅋ+ㅅ", "한 글자지만 '크+스' 두 소리가 나요"]
+      ],
+      "SIX": [
+        ["s", "ㅅ", "기본 ㅅ"],
+        ["i", "이", "짧게 '이'"],
+        ["x", "ㅋ+ㅅ", "'크+스' 두 소리가 이어져요"]
+      ],
+      "YES": [
+        ["y", "예", "y와 e가 만나 '예'"],
+        ["s", "스", "끝에 '스'"]
+      ],
+      "YOU": [
+        ["y", "이", "짧게 '이'로 시작"],
+        ["ou", "우~", "합쳐져서 길게 '유~'"]
+      ],
+      "ZERO": [
+        ["z", "ㅈ", "울리는 'ㅈ'"],
+        ["e", "이/에", "부드럽게 '이'"],
+        ["r", "ㄹ", "혀 말며 'ㄹ'"],
+        ["o", "오", "자기 이름 그대로 '오'"]
+      ],
+      "ZOO": [
+        ["z", "ㅈ", "울리는 'ㅈ'"],
+        ["oo", "우~", "o 두 개가 만나 길게 '우~'"]
+      ],
+      "HELLO": [
+        ["h", "ㅎ", "기본 ㅎ"],
+        ["e", "에", "짧게 '에'"],
+        ["ll", "ㄹ", "같은 자음이 두 번 나오면 한 번만 'ㄹ' 소리"],
+        ["o", "오", "둥글게 '오'"]
+      ],
+      "THANK YOU": [
+        ["th", "ㄷ/ㅅ", "혀끝을 윗니·아랫니 사이에 살짝 대고 소리"],
+        ["a", "애", "크게 '애'"],
+        ["n", "ㅇ", "k 앞이라 '응' 받침"],
+        ["k", "크", "짧게 '크'"],
+        ["you", "유", "당신이라는 뜻이에요"]
+      ],
+      "CHAIR": [
+        ["ch", "ㅊ", "c와 h가 합쳐져 '치/ㅊ' 소리"],
+        ["air", "에어", "a·i·r이 합쳐져 '에어'처럼 읽혀요"]
+      ],
+      "CHEESE": [
+        ["ch", "ㅊ", "c와 h가 만나 'ㅊ' 소리"],
+        ["ee", "이~", "e가 두 개면 길게 '이~'"],
+        ["s", "즈", "모음 사이 s는 부드러운 '즈'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 단어만 마무리해요"]
+      ],
+      "SHOP": [
+        ["sh", "쉬", "s와 h가 합쳐져 '쉬' 소리"],
+        ["o", "아/오", "짧게 '아' 또는 '오'"],
+        ["p", "ㅍ", "입술 닫으며 짧게 'ㅍ'"]
+      ],
+      "THANK": [
+        ["th", "ㄷ/ㅅ", "혀끝을 윗니·아랫니 사이에 살짝 대고 소리"],
+        ["a", "애", "크게 '애'"],
+        ["n", "ㅇ", "k 앞이라 '응' 받침"],
+        ["k", "크", "짧게 '크'"]
+      ],
+      "THIS": [
+        ["th", "ㄷ", "혀끝을 이 사이에 대고 목을 울리며 'ㄷ'"],
+        ["i", "이", "짧게 '이'"],
+        ["s", "스", "끝에 가볍게 '스'"]
+      ],
+      "PHONE": [
+        ["ph", "ㅍ", "p와 h가 합쳐져 'ㅍ' 소리"],
+        ["o", "오", "끝의 e 덕분에 자기 이름 '오'"],
+        ["n", "ㄴ", "받침 'ㄴ'"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 o만 '오'로 살려 줘요"]
+      ],
+      "PHOTO": [
+        ["ph", "ㅍ", "p와 h가 합쳐져 'ㅍ' 소리"],
+        ["o", "오", "둥글게 '오'"],
+        ["t", "ㅌ", "기본 ㅌ 소리"],
+        ["o", "오", "끝에도 둥글게 '오'"]
+      ],
+      "BOOK": [
+        ["b", "ㅂ", "기본 ㅂ 소리"],
+        ["oo", "우", "o 두 개가 만나 짧은 '우'"],
+        ["k", "크", "짧게 '크'"]
+      ],
+      "TREE": [
+        ["t", "ㅌ", "기본 ㅌ 소리"],
+        ["r", "ㄹ", "혀를 안쪽으로 말며 'ㄹ'"],
+        ["ee", "이~", "e 두 개가 만나 길게 '이~'"]
+      ],
+      "SLEEP": [
+        ["s", "스", "가볍게 '스'"],
+        ["l", "ㄹ", "혀를 윗니 뒤에 대는 'ㄹ'"],
+        ["ee", "이~", "e 두 개가 만나 길게 '이~'"],
+        ["p", "ㅍ", "입술 닫으며 짧게 'ㅍ'"]
+      ],
+      "BREAD": [
+        ["b", "ㅂ", "기본 ㅂ 소리"],
+        ["r", "ㄹ", "혀를 말며 'ㄹ'"],
+        ["ea", "에", "여기서는 예외로 짧게 '에' 소리"],
+        ["d", "드", "가볍게 '드'"]
+      ],
+      "CAKE": [
+        ["c", "ㅋ", "a 앞에서는 'ㅋ' 소리"],
+        ["a", "에이", "끝의 e 덕분에 자기 이름 '에이'"],
+        ["k", "크", "기본 ㅋ 소리"],
+        ["e", "(소리 없음)", "끝의 e는 소리 없이 앞의 a만 '에이'로 바꿔 줘요"]
+      ]
+    };
+
+    const WORD_ICON = {
+      "APPLE": "🍎",
+      "BAG": "👜",
+      "BUS": "🚌",
+      "CAT": "🐱",
+      "CUP": "🥤",
+      "DOG": "🐶",
+      "DOOR": "🚪",
+      "EGG": "🥚",
+      "BED": "🛏️",
+      "FAN": "🪭",
+      "FISH": "🐟",
+      "GATE": "🚧",
+      "GOOD": "👍",
+      "HAT": "🧢",
+      "HOME": "🏠",
+      "INK": "🖋️",
+      "MILK": "🥛",
+      "JAM": "🍓",
+      "JUICE": "🧃",
+      "KEY": "🔑",
+      "KIDS": "🧒",
+      "LOVE": "❤️",
+      "LEG": "🦵",
+      "MAP": "🗺️",
+      "MOM": "👩",
+      "NAME": "🏷️",
+      "NET": "🥅",
+      "OK": "👌",
+      "OPEN": "🔓",
+      "PEN": "🖊️",
+      "PARK": "🌳",
+      "QUIZ": "❓",
+      "QUEEN": "👑",
+      "RED": "🔴",
+      "RAIN": "🌧️",
+      "SUN": "☀️",
+      "STOP": "🛑",
+      "TEA": "🍵",
+      "TIME": "⏰",
+      "UP": "⬆️",
+      "VAN": "🚐",
+      "VERY": "✨",
+      "WATER": "💧",
+      "WIN": "🏆",
+      "BOX": "📦",
+      "SIX": "6️⃣",
+      "YES": "🙆",
+      "YOU": "👉",
+      "ZERO": "0️⃣",
+      "ZOO": "🦁",
+      "CHAIR": "🪑",
+      "CHEESE": "🧀",
+      "SHOP": "🏪",
+      "THANK": "🙏",
+      "THIS": "👆",
+      "PHONE": "📱",
+      "PHOTO": "📷",
+      "BOOK": "📖",
+      "TREE": "🌲",
+      "SLEEP": "😴",
+      "BREAD": "🍞",
+      "CAKE": "🎂",
+      "HELLO": "👋",
+      "THANK YOU": "🙌",
+      "WHALE": "🐳",
+      "WHEEL": "🛞",
+      "CLOCK": "⏰",
+      "DUCK": "🦆",
+      "KING": "🤴",
+      "RING": "💍",
+      "KNEE": "🦵",
+      "KNIFE": "🔪",
+      "WRITE": "✍️",
+      "WRONG": "❌",
+      "BLUE": "🔵",
+      "BLACK": "⚫",
+      "BRIDGE": "🌉",
+      "CLOUD": "☁️",
+      "CLEAN": "🫧",
+      "CRAB": "🦀",
+      "CROWN": "👑",
+      "DRESS": "👗",
+      "DREAM": "💭",
+      "FLAG": "🚩",
+      "FLOWER": "🌸",
+      "FROG": "🐸",
+      "FRUIT": "🍇",
+      "GLASS": "🥛",
+      "GLOVE": "🧤",
+      "GRAPE": "🍇",
+      "GREEN": "🟢",
+      "PLANE": "✈️",
+      "PLATE": "🍽️",
+      "PRICE": "💲",
+      "PRINT": "🖨️",
+      "SKY": "🌤️",
+      "SKIRT": "👗",
+      "SLIDE": "🛝",
+      "SMILE": "😊",
+      "SMOKE": "💨",
+      "SNOW": "❄️",
+      "SNACK": "🍿",
+      "SPOON": "🥄",
+      "SPACE": "🚀",
+      "STAR": "⭐",
+      "SWIM": "🏊",
+      "SWEET": "🍬",
+      "TRAIN": "🚆",
+      "TWO": "2️⃣",
+      "TWINS": "👯",
+      "DAY": "🌞",
+      "BOAT": "⛵",
+      "COAT": "🧥",
+      "HOUSE": "🏡",
+      "BOWL": "🥣",
+      "CAR": "🚗",
+      "BIRD": "🐦",
+      "FORK": "🍴",
+      "CORN": "🌽",
+      "BIKE": "🚲",
+      "ROSE": "🌹",
+      "STATION": "🚉",
+      "VACATION": "🏝️"
+    };
+
+    // Clean storybook-style vector illustrations (OpenMoji SVG -> Twemoji SVG -> native emoji fallback)
+    function toOpenMojiCode(emoji) {
+      return [...emoji]
+        .map(ch => ch.codePointAt(0))
+        .filter(cp => cp !== 0xFE0F)
+        .map(cp => cp.toString(16).toUpperCase().padStart(4, "0"))
+        .join("-");
+    }
+
+    function toTwemojiCode(emoji) {
+      const cps = [...emoji].map(ch => ch.codePointAt(0));
+      const filtered = cps.includes(0x200D) ? cps : cps.filter(cp => cp !== 0xFE0F);
+      return filtered.map(cp => cp.toString(16)).join("-");
+    }
+
+    function renderIconHtml(word) {
+      const icon = WORD_ICON[word] || "🔤";
+      const omUrl = `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${toOpenMojiCode(icon)}.svg`;
+      const twUrl = `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${toTwemojiCode(icon)}.svg`;
+      return `<div class="word-icon" data-word="${word}"><img src="${omUrl}" alt="${word}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${twUrl}" data-emoji="${icon}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji;}" /></div>`;
+    }
+
+    // Context-aware English phonics breakdown so ambiguous letters (c/g/y/i/a/o/u/silent k·w·g) pick ONE clear sound
+    function autoBreakdown(word) {
+      const s = String(word).toLowerCase();
+      const parts = [];
+      const DIGRAPHS = {
+        tion: ["션", "t·i·o·n이 합쳐져 '션' 소리"],
+        dge: ["ㅈ", "d·g·e가 합쳐져 부드러운 'ㅈ' 소리"],
+        tch: ["ㅊ", "t·c·h가 합쳐져 'ㅊ' 소리"],
+        igh: ["아이", "i·g·h가 합쳐져 길게 '아이' (gh는 소리 없음)"],
+        ch: ["ㅊ", "c와 h가 합쳐져 'ㅊ' 소리"],
+        sh: ["쉬", "s와 h가 합쳐져 '쉬' 소리"],
+        th: ["ㄷ/ㅅ", "혀끝을 이 사이에 살짝 대고 소리 내요"],
+        ph: ["ㅍ", "p와 h가 합쳐져 'ㅍ' 소리"],
+        wh: ["우", "w와 h가 만나 부드러운 '우' 소리"],
+        qu: ["쿠", "q 뒤엔 항상 u가 와서 '쿠' 소리"],
+        ck: ["ㅋ", "c와 k가 합쳐져 한 번만 'ㅋ'"],
+        ng: ["ㅇ", "n과 g가 합쳐져 받침 'ㅇ(응)'"],
+        ee: ["이~", "e 두 개가 만나 길게 '이~'"],
+        ea: ["이~", "e와 a가 합쳐져 길게 '이~'"],
+        oo: ["우", "o 두 개가 만나 '우' 소리"],
+        ai: ["에이", "a와 i가 합쳐져 '에이'"],
+        ay: ["에이", "a와 y가 합쳐져 '에이'"],
+        oa: ["오", "o와 a가 합쳐져 '오'"],
+        oi: ["오이", "o와 i가 합쳐져 '오이'"],
+        oy: ["오이", "o와 y가 합쳐져 '오이'"],
+        ou: ["아우", "o와 u가 합쳐져 '아우'"],
+        ow: ["아우", "o와 w가 합쳐져 '아우'"],
+        aw: ["오~", "a와 w가 합쳐져 '오~'"],
+        au: ["오~", "a와 u가 합쳐져 '오~'"],
+        ar: ["아~", "a와 r이 합쳐져 길게 '아~'"],
+        er: ["어", "e와 r이 합쳐져 '어' 소리"],
+        ir: ["어", "i와 r이 합쳐져 '어' 소리"],
+        or: ["오~", "o와 r이 합쳐져 '오~'"],
+        ur: ["어", "u와 r이 합쳐져 '어' 소리"]
+      };
+      const HARD_G_WORDS = new Set([
+        "get","give","girl","gift","gear","tiger","finger","again","begin",
+        "gate","goose","egg","begin","eager","anger","hunger","target","hamburger","burger"
+      ]);
+      const hasMagicE = s.length > 3 && s.endsWith("e") && !"aeiou".includes(s[s.length - 2]) && "aeiou".includes(s[s.length - 3]);
+      const BASE_CONS = {
+        b: ["ㅂ", "기본 ㅂ 소리"],
+        d: ["ㄷ", "기본 ㄷ 소리"],
+        f: ["ㅍ", "아랫입술 살짝 닿는 'ㅍ'"],
+        h: ["ㅎ", "숨 내쉬며 'ㅎ'"],
+        j: ["ㅈ", "기본 ㅈ 소리"],
+        k: ["ㅋ", "기본 ㅋ 소리"],
+        l: ["ㄹ", "혀를 윗니 뒤에 대는 'ㄹ'"],
+        m: ["ㅁ", "입술 닫는 'ㅁ'"],
+        n: ["ㄴ", "기본 ㄴ 소리"],
+        p: ["ㅍ", "입술 톡 떼는 'ㅍ'"],
+        q: ["ㅋ", "u와 같이 '쿠' 소리"],
+        r: ["ㄹ", "혀를 안으로 살짝 마는 'ㄹ'"],
+        s: ["ㅅ", "기본 ㅅ 소리"],
+        t: ["ㅌ", "기본 ㅌ 소리"],
+        v: ["ㅂ", "아랫입술 떨며 'ㅂ'"],
+        w: ["우", "입 오므려 '우'"],
+        x: ["ㅋ+ㅅ", "'크+스' 두 소리"],
+        z: ["ㅈ", "울리는 'ㅈ'"]
+      };
+
+      let i = 0;
+      while (i < s.length) {
+        if (s[i] === " ") { i++; continue; }
+
+        // Silent starting pairs: kn, wr, gn
+        if (i === 0 && s.startsWith("kn")) {
+          parts.push(["k", "(소리 없음)", "n 앞의 k는 소리 내지 않아요"]);
+          i++;
+          continue;
+        }
+        if (i === 0 && s.startsWith("wr")) {
+          parts.push(["w", "(소리 없음)", "r 앞의 w는 소리 내지 않아요"]);
+          i++;
+          continue;
+        }
+        if (i === 0 && s.startsWith("gn")) {
+          parts.push(["g", "(소리 없음)", "n 앞의 g는 소리 내지 않아요"]);
+          i++;
+          continue;
+        }
+
+        // Silent final e
+        if (i === s.length - 1 && s[i] === "e" && s.length > 2 && !"aeiou".includes(s[i - 1])) {
+          parts.push(["e", "(소리 없음)", "끝의 e는 소리 없이 앞 글자만 도와줘요"]);
+          break;
+        }
+
+        // Multi-letter patterns (4 -> 3 -> 2)
+        let matched = false;
+        for (const len of [4, 3, 2]) {
+          const chunk = s.slice(i, i + len);
+          if (chunk.length === len && DIGRAPHS[chunk]) {
+            parts.push([chunk, DIGRAPHS[chunk][0], DIGRAPHS[chunk][1]]);
+            i += len;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+
+        // Double consonant (e.g. pp, ll, tt, ss, gg)
+        if (i + 1 < s.length && s[i] === s[i + 1] && !"aeiou".includes(s[i])) {
+          const ch = s[i];
+          const label = ch === "c" ? "ㅋ" : ch === "g" ? "ㄱ" : (BASE_CONS[ch] ? BASE_CONS[ch][0] : ch);
+          parts.push([ch + ch, label, `같은 자음이 두 번 나오면 한 번만 '${label}' 소리`]);
+          i += 2;
+          continue;
+        }
+
+        const ch = s[i];
+        const next = s[i + 1] || "";
+        const prev = s[i - 1] || "";
+
+        // Context-specific C (hard ㅋ vs soft ㅅ)
+        if (ch === "c") {
+          if ("eiy".includes(next)) {
+            parts.push(["c", "ㅅ", `${next} 앞의 c는 'ㅅ' 소리가 나요`]);
+          } else {
+            parts.push(["c", "ㅋ", next ? `${next} 앞의 c는 'ㅋ' 소리가 나요` : "끝의 c는 'ㅋ' 소리가 나요"]);
+          }
+          i++;
+          continue;
+        }
+
+        // Context-specific G (soft ㅈ vs hard ㄱ)
+        if (ch === "g") {
+          if ("eiy".includes(next) && !HARD_G_WORDS.has(s)) {
+            parts.push(["g", "ㅈ", `${next} 앞의 g는 'ㅈ' 소리가 나요`]);
+          } else {
+            parts.push(["g", "ㄱ", "기본 'ㄱ' 소리가 나요"]);
+          }
+          i++;
+          continue;
+        }
+
+        // Context-specific Y (start 반모음 vs end 이 vs middle 아이/이)
+        if (ch === "y") {
+          if (i === 0) {
+            parts.push(["y", "이(야·예)", "단어 맨 앞 y는 뒤 모음과 합쳐 '야·예·요·유'"]);
+          } else if (i === s.length - 1) {
+            parts.push(["y", "이", "단어 끝 y는 '이' 소리가 나요"]);
+          } else if (i === 1 && s.length >= 4 && !prev.match(/[aeiou]/) && !"aeiou".includes(next)) {
+            parts.push(["y", "아이", "자음 뒤 중간 y는 여기선 '아이' 소리"]);
+          } else {
+            parts.push(["y", "이", "자음 사이의 y는 '이' 소리"]);
+          }
+          i++;
+          continue;
+        }
+
+        // Context-specific vowels
+        if (ch === "a") {
+          if (hasMagicE && i === s.length - 3) {
+            parts.push(["a", "에이", "끝의 e 덕분에 자기 이름 '에이' 소리"]);
+          } else if (i === s.length - 1) {
+            parts.push(["a", "아", "끝의 a는 부드럽게 '아' 소리"]);
+          } else {
+            parts.push(["a", "애", "단어 속 기본 '애' 소리"]);
+          }
+          i++;
+          continue;
+        }
+        if (ch === "e") {
+          parts.push(["e", i === s.length - 1 ? "이" : "에", i === s.length - 1 ? "짧은 단어 끝에선 '이'" : "짧게 '에' 소리"]);
+          i++;
+          continue;
+        }
+        if (ch === "i") {
+          if (hasMagicE && i === s.length - 3) {
+            parts.push(["i", "아이", "끝의 e 덕분에 자기 이름 '아이' 소리"]);
+          } else {
+            parts.push(["i", "이", "짧게 '이' 소리"]);
+          }
+          i++;
+          continue;
+        }
+        if (ch === "o") {
+          if (hasMagicE && i === s.length - 3) {
+            parts.push(["o", "오", "끝의 e 덕분에 자기 이름 '오' 소리"]);
+          } else if (i === s.length - 1) {
+            parts.push(["o", "오", "끝의 o는 둥글게 '오' 소리"]);
+          } else {
+            parts.push(["o", "오", "둥글게 '오' 소리"]);
+          }
+          i++;
+          continue;
+        }
+        if (ch === "u") {
+          if (hasMagicE && i === s.length - 3) {
+            parts.push(["u", "유", "끝의 e 덕분에 자기 이름 '유' 소리"]);
+          } else {
+            parts.push(["u", "어", "단어 속 짧은 '어' 소리"]);
+          }
+          i++;
+          continue;
+        }
+
+        if (BASE_CONS[ch]) {
+          parts.push([ch, BASE_CONS[ch][0], BASE_CONS[ch][1]]);
+        }
+        i++;
+      }
+      return parts;
+    }
+
+    function renderBreakdownHtml(word, extraClass = "") {
+      const parts = WORD_BREAKDOWN[word] || autoBreakdown(word);
+      if (!parts || !parts.length) return "";
+      const rows = parts.map(([k, v, note]) => `
+        <div class="bd-row">
+          <span class="bd-key">${k}</span>
+          <span><span class="bd-val">${v}</span><span class="bd-note"> · ${note}</span></span>
+        </div>
+      `).join("");
+      return `<div class="bd-box ${extraClass}">${rows}</div>`;
+    }
+
+    const WORDS = [
+      { w: "BAG", ko: "백", mean: "가방", tip: "B(ㅂ) + A(애) + G(ㄱ)" },
+      { w: "GATE", ko: "게이트", mean: "대문", tip: "G(ㄱ) + A(에이) + T(ㅌ) + E(묵음)" },
+      { w: "MAP", ko: "맵", mean: "지도", tip: "M(ㅁ) + A(애) + P(ㅍ)" },
+      { w: "HELLO", ko: "헬로", mean: "안녕하세요", tip: "가장 기본 인사예요" },
+      { w: "THANK YOU", ko: "땡큐", mean: "감사합니다", tip: "고마울 때 쓰는 말이에요" },
+      { w: "WATER", ko: "워터", mean: "물", tip: "W(우) 소리부터 시작해요" },
+      { w: "HOME", ko: "홈", mean: "집", tip: "끝의 E는 소리가 없어요" },
+      { w: "BUS", ko: "버스", mean: "버스", tip: "B(ㅂ) + U(어) + S(ㅅ)" },
+      { w: "OPEN", ko: "오픈", mean: "열다", tip: "가게 문 열었을 때 써요" },
+      { w: "STOP", ko: "스톱", mean: "멈춤", tip: "길이나 표지판에서 자주 보여요" }
+    ];
+
+    // Pick a real English voice so Korean devices don't read English in Konglish
+    let cachedEnglishVoice = null;
+    function pickEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || !voices.length) return null;
+
+      const enVoices = voices.filter(v => /^en(-|_|$)/i.test(v.lang));
+      if (!enVoices.length) return null;
+
+      const preferred = [
+        v => v.lang === "en-US" && /Samantha|Google US English|Aaron|Nicky|Ava|Allison|Natural/i.test(v.name),
+        v => v.lang === "en-US" && !v.name.toLowerCase().includes("compact"),
+        v => v.lang === "en-US",
+        v => v.lang === "en-GB",
+        v => true
+      ];
+
+      for (const test of preferred) {
+        const hit = enVoices.find(test);
+        if (hit) return hit;
+      }
+      return enVoices[0];
+    }
+
+    if ("speechSynthesis" in window) {
+      cachedEnglishVoice = pickEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedEnglishVoice = pickEnglishVoice();
+      };
+    }
+
+    // Android WebView native TTS bridge -> Online English MP3 TTS -> Web Speech fallback
+    let currentAudio = null;
+    function speakWithWebSpeech(text, rate) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = cachedEnglishVoice || pickEnglishVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      } else {
+        utter.lang = "en-US";
+      }
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speak(text, rate = 0.95) {
+      const clean = String(text).trim();
+      if (!clean) return;
+
+      // 1) Android APK native TTS (offline, forced Locale.US)
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        window.AndroidTTS.speak(clean, Number(rate));
+        return;
+      }
+
+      // 2) Real English MP3 audio in any browser (avoids Konglish Korean voice)
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+        const slow = Number(rate) < 0.75 ? "&ttsspeed=0.24" : "&ttsspeed=1";
+        const url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob"
+          + slow + "&q=" + encodeURIComponent(clean);
+        const audio = new Audio(url);
+        audio.referrerPolicy = "no-referrer";
+        audio.playbackRate = Number(rate) < 0.75 ? 0.85 : 1.0;
+        audio.preservesPitch = true;
+        currentAudio = audio;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => speakWithWebSpeech(clean, Number(rate)));
+        }
+      } catch (e) {
+        speakWithWebSpeech(clean, Number(rate));
+      }
+    }
+
+    // Font size toggle
+    const toggleSizeBtn = document.getElementById("toggleSizeBtn");
+    toggleSizeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("large-text");
+      toggleSizeBtn.textContent = document.body.classList.contains("large-text") ? "글자 보통" : "글자 크게";
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = {
+      alpha: document.getElementById("tab-alpha"),
+      phonics: document.getElementById("tab-phonics"),
+      wordbook: document.getElementById("tab-wordbook"),
+      quiz: document.getElementById("tab-quiz")
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+        Object.keys(sections).forEach(k => sections[k].classList.toggle("hidden", k !== target));
+        if (target === "wordbook" && !wordbookRendered) renderWordbook();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Render Alphabet Continuous List + Quick Jump Strip
+    const alphaJump = document.getElementById("alphaJump");
+    const alphaList = document.getElementById("alphaList");
+
+    ALPHABET.forEach(item => {
+      const jb = document.createElement("button");
+      jb.type = "button";
+      jb.className = "jump-btn" + (item.vowel ? " vowel" : "");
+      jb.textContent = item.ch;
+      jb.addEventListener("click", () => {
+        const target = document.getElementById(`alpha-card-${item.ch}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      alphaJump.appendChild(jb);
+
+      const el = document.createElement("div");
+      el.id = `alpha-card-${item.ch}`;
+      el.className = "item-card alpha-card" + (item.vowel ? " vowel-card" : "");
+      el.innerHTML = `
+        <div class="item-top">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="item-symbol" style="font-size:calc(40px * var(--scale)); letter-spacing:2px;">${item.ch} ${item.lo}</div>
+            ${item.vowel ? '<span class="badge" style="margin:0;">모음</span>' : '<span class="badge" style="margin:0; background:#F3F4F6; color:#4B5563;">자음</span>'}
+          </div>
+          <div class="item-ko">${item.name}</div>
+        </div>
+        <div class="item-desc">단어 속 기본 소리: <b style="color:var(--text);">${item.sound}</b></div>
+        <div class="item-btns" style="margin-bottom:10px;">
+          <button type="button" class="btn-normal btn-letter-normal">🔊 소리 듣기</button>
+          <button type="button" class="btn-slow btn-letter-slow">🐢 천천히</button>
+        </div>
+      `;
+      const [ln, ls] = el.querySelectorAll(".btn-letter-normal, .btn-letter-slow");
+      ln.addEventListener("click", () => speak(item.speak, 0.9));
+      ls.addEventListener("click", () => speak(item.speak, 0.55));
+
+      const exContainer = document.createElement("div");
+      exContainer.className = "example-list";
+      item.ex.forEach(ex => {
+        const card = document.createElement("div");
+        card.className = "example-card";
+        card.innerHTML = `
+          <div class="example-top">
+            <div class="word-title-wrap">
+              ${renderIconHtml(ex.w)}
+              <div>
+                <div class="ex-word">${ex.w}</div>
+                <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="ex-play btn-ex-normal">🔊 듣기</button>
+              <button type="button" class="ex-play btn-ex-slow" style="background:var(--accent);">🐢</button>
+            </div>
+          </div>
+          ${renderBreakdownHtml(ex.w)}
+        `;
+        const [bn, bs] = card.querySelectorAll("button");
+        bn.addEventListener("click", (e) => { e.stopPropagation(); speak(ex.w, 0.9); });
+        bs.addEventListener("click", (e) => { e.stopPropagation(); speak(ex.w, 0.55); });
+        card.addEventListener("click", () => speak(ex.w, 0.85));
+        exContainer.appendChild(card);
+      });
+      el.appendChild(exContainer);
+      alphaList.appendChild(el);
+    });
+
+    // Render Phonics
+    const phonicsList = document.getElementById("phonicsList");
+    PHONICS.forEach(p => {
+      const el = document.createElement("div");
+      el.className = "item-card";
+      const exContainer = document.createElement("div");
+      exContainer.className = "example-list";
+      p.ex.forEach(ex => {
+        const card = document.createElement("div");
+        card.className = "example-card";
+        card.innerHTML = `
+          <div class="example-top">
+            <div class="word-title-wrap">
+              ${renderIconHtml(ex.w)}
+              <div>
+                <div class="ex-word">${ex.w}</div>
+                <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="ex-play btn-ex-normal">🔊 듣기</button>
+              <button type="button" class="ex-play btn-ex-slow" style="background:var(--accent);">🐢</button>
+            </div>
+          </div>
+          ${renderBreakdownHtml(ex.w)}
+        `;
+        const [bn, bs] = card.querySelectorAll("button");
+        bn.addEventListener("click", (e) => { e.stopPropagation(); speak(ex.w, 0.9); });
+        bs.addEventListener("click", (e) => { e.stopPropagation(); speak(ex.w, 0.55); });
+        card.addEventListener("click", () => speak(ex.w, 0.85));
+        exContainer.appendChild(card);
+      });
+
+      el.innerHTML = `
+        <div class="item-top">
+          <div class="item-symbol">${p.sym}</div>
+          <div class="item-ko">${p.ko}</div>
+        </div>
+        <div class="item-desc">${p.desc}</div>
+      `;
+      el.appendChild(exContainer);
+      phonicsList.appendChild(el);
+    });
+
+    // Quiz Word Bank (curated for clear Korean pronunciation + intuitive OpenMoji icons)
+    const QUIZ_BANK = {
+      easy: [
+        { w: "BAG", ko: "백", mean: "가방", icon: "👜" },
+        { w: "BUS", ko: "버스", mean: "버스", icon: "🚌" },
+        { w: "CAT", ko: "캣", mean: "고양이", icon: "🐱" },
+        { w: "CUP", ko: "컵", mean: "컵", icon: "🥤" },
+        { w: "DOG", ko: "도그", mean: "강아지", icon: "🐶" },
+        { w: "DOOR", ko: "도어", mean: "문", icon: "🚪" },
+        { w: "EGG", ko: "에그", mean: "달걀", icon: "🥚" },
+        { w: "BED", ko: "베드", mean: "침대", icon: "🛏️" },
+        { w: "FAN", ko: "팬", mean: "선풍기", icon: "🪭" },
+        { w: "FISH", ko: "피쉬", mean: "물고기", icon: "🐟" },
+        { w: "HAT", ko: "햇", mean: "모자", icon: "🧢" },
+        { w: "HOME", ko: "홈", mean: "집", icon: "🏠" },
+        { w: "MILK", ko: "밀크", mean: "우유", icon: "🥛" },
+        { w: "JAM", ko: "잼", mean: "잼", icon: "🍓" },
+        { w: "KEY", ko: "키", mean: "열쇠", icon: "🔑" },
+        { w: "MAP", ko: "맵", mean: "지도", icon: "🗺️" },
+        { w: "MOM", ko: "맘", mean: "엄마", icon: "👩" },
+        { w: "DAD", ko: "대드", mean: "아빠", icon: "👨" },
+        { w: "PEN", ko: "펜", mean: "볼펜", icon: "🖊️" },
+        { w: "RED", ko: "레드", mean: "빨간색", icon: "🔴" },
+        { w: "BLUE", ko: "블루", mean: "파란색", icon: "🔵" },
+        { w: "RAIN", ko: "레인", mean: "비", icon: "🌧️" },
+        { w: "SUN", ko: "선", mean: "해", icon: "☀️" },
+        { w: "TEA", ko: "티", mean: "차", icon: "🍵" },
+        { w: "BOX", ko: "박스", mean: "상자", icon: "📦" },
+        { w: "ZOO", ko: "주", mean: "동물원", icon: "🦁" },
+        { w: "BOOK", ko: "북", mean: "책", icon: "📖" },
+        { w: "TREE", ko: "트리", mean: "나무", icon: "🌲" },
+        { w: "STAR", ko: "스타", mean: "별", icon: "⭐" },
+        { w: "MOON", ko: "문", mean: "달", icon: "🌙" },
+        { w: "RICE", ko: "라이스", mean: "밥·쌀", icon: "🍚" },
+        { w: "SOUP", ko: "수프", mean: "국·수프", icon: "🍲" },
+        { w: "BIRD", ko: "버드", mean: "새", icon: "🐦" },
+        { w: "FROG", ko: "프로그", mean: "개구리", icon: "🐸" },
+        { w: "DUCK", ko: "덕", mean: "오리", icon: "🦆" },
+        { w: "BEAR", ko: "베어", mean: "곰", icon: "🐻" },
+        { w: "LION", ko: "라이언", mean: "사자", icon: "🦁" },
+        { w: "COW", ko: "카우", mean: "소", icon: "🐄" },
+        { w: "PIG", ko: "피그", mean: "돼지", icon: "🐷" },
+        { w: "HEN", ko: "헨", mean: "암탉", icon: "🐔" },
+        { w: "ANT", ko: "앤트", mean: "개미", icon: "🐜" },
+        { w: "BEE", ko: "비", mean: "벌", icon: "🐝" },
+        { w: "OWL", ko: "아울", mean: "부엉이", icon: "🦉" },
+        { w: "FOX", ko: "폭스", mean: "여우", icon: "🦊" },
+        { w: "WOLF", ko: "울프", mean: "늑대", icon: "🐺" },
+        { w: "DEER", ko: "디어", mean: "사슴", icon: "🦌" },
+        { w: "SEAL", ko: "실", mean: "물개", icon: "🦭" },
+        { w: "CRAB", ko: "크랩", mean: "게", icon: "🦀" },
+        { w: "ROSE", ko: "로즈", mean: "장미", icon: "🌹" },
+        { w: "LEAF", ko: "리프", mean: "나뭇잎", icon: "🍃" },
+        { w: "SEED", ko: "씨드", mean: "씨앗", icon: "🌱" },
+        { w: "WOOD", ko: "우드", mean: "나무·목재", icon: "🪵" },
+        { w: "FIRE", ko: "파이어", mean: "불", icon: "🔥" },
+        { w: "SNOW", ko: "스노우", mean: "눈", icon: "❄️" },
+        { w: "WIND", ko: "윈드", mean: "바람", icon: "💨" },
+        { w: "SKY", ko: "스카이", mean: "하늘", icon: "🌤️" },
+        { w: "SEA", ko: "씨", mean: "바다", icon: "🌊" },
+        { w: "LAKE", ko: "레이크", mean: "호수", icon: "🏞️" },
+        { w: "HILL", ko: "힐", mean: "언덕", icon: "⛰️" },
+        { w: "ROCK", ko: "락", mean: "바위", icon: "🪨" },
+        { w: "SAND", ko: "샌드", mean: "모래", icon: "🏖️" },
+        { w: "GOLD", ko: "골드", mean: "금", icon: "🥇" },
+        { w: "SOAP", ko: "솝", mean: "비누", icon: "🧼" },
+        { w: "SHOE", ko: "슈", mean: "신발", icon: "👟" },
+        { w: "SOCK", ko: "삭", mean: "양말", icon: "🧦" },
+        { w: "COAT", ko: "코트", mean: "외투", icon: "🧥" },
+        { w: "TIE", ko: "타이", mean: "넥타이", icon: "👔" },
+        { w: "RING", ko: "링", mean: "반지", icon: "💍" },
+        { w: "BELL", ko: "벨", mean: "종", icon: "🔔" },
+        { w: "BALL", ko: "볼", mean: "공", icon: "⚽" },
+        { w: "KITE", ko: "카이트", mean: "연", icon: "🪁" },
+        { w: "DOLL", ko: "돌", mean: "인형", icon: "🪆" },
+        { w: "TOY", ko: "토이", mean: "장난감", icon: "🧸" },
+        { w: "CAR", ko: "카", mean: "자동차", icon: "🚗" },
+        { w: "VAN", ko: "밴", mean: "승합차", icon: "🚐" },
+        { w: "SHIP", ko: "쉽", mean: "배", icon: "🚢" },
+        { w: "BOAT", ko: "보트", mean: "작은 배", icon: "⛵" },
+        { w: "BIKE", ko: "바이크", mean: "자전거", icon: "🚲" },
+        { w: "TAXI", ko: "택시", mean: "택시", icon: "🚕" },
+        { w: "ROAD", ko: "로드", mean: "도로", icon: "🛣️" },
+        { w: "CITY", ko: "시티", mean: "도시", icon: "🏙️" },
+        { w: "PARK", ko: "파크", mean: "공원", icon: "🌳" },
+        { w: "BANK", ko: "뱅크", mean: "은행", icon: "🏦" },
+        { w: "SHOP", ko: "샵", mean: "가게", icon: "🏪" },
+        { w: "CAFE", ko: "카페", mean: "카페", icon: "☕" },
+        { w: "ROOM", ko: "룸", mean: "방", icon: "🛋️" },
+        { w: "WALL", ko: "월", mean: "벽", icon: "🧱" },
+        { w: "ROOF", ko: "루프", mean: "지붕", icon: "🏠" },
+        { w: "BATH", ko: "배스", mean: "목욕", icon: "🛁" },
+        { w: "SINK", ko: "싱크", mean: "싱크대", icon: "🚰" },
+        { w: "FORK", ko: "포크", mean: "포크", icon: "🍴" },
+        { w: "BOWL", ko: "볼", mean: "그릇", icon: "🥣" },
+        { w: "POT", ko: "팟", mean: "냄비", icon: "🍲" },
+        { w: "PAN", ko: "팬", mean: "프라이팬", icon: "🍳" },
+        { w: "KNIFE", ko: "나이프", mean: "칼", icon: "🔪" },
+        { w: "SALT", ko: "솔트", mean: "소금", icon: "🧂" },
+        { w: "PIE", ko: "파이", mean: "파이", icon: "🥧" },
+        { w: "MEAT", ko: "미트", mean: "고기", icon: "🥩" },
+        { w: "PORK", ko: "포크", mean: "돼지고기", icon: "🥓" },
+        { w: "BEEF", ko: "비프", mean: "소고기", icon: "🥩" },
+        { w: "PEAR", ko: "페어", mean: "배(과일)", icon: "🍐" },
+        { w: "PLUM", ko: "플럼", mean: "자두", icon: "🍑" },
+        { w: "KIWI", ko: "키위", mean: "키위", icon: "🥝" },
+        { w: "CORN", ko: "콘", mean: "옥수수", icon: "🌽" },
+        { w: "PEA", ko: "피", mean: "완두콩", icon: "🫛" },
+        { w: "NUT", ko: "넛", mean: "견과류", icon: "🥜" },
+        { w: "BEAN", ko: "빈", mean: "콩", icon: "🫘" },
+        { w: "ICE", ko: "아이스", mean: "얼음", icon: "🧊" },
+        { w: "COLA", ko: "콜라", mean: "콜라", icon: "🥤" },
+        { w: "CAKE", ko: "케이크", mean: "케이크", icon: "🎂" },
+        { w: "HAND", ko: "핸드", mean: "손", icon: "✋" },
+        { w: "FOOT", ko: "풋", mean: "발", icon: "🦶" },
+        { w: "EYE", ko: "아이", mean: "눈(신체)", icon: "👁️" },
+        { w: "EAR", ko: "이어", mean: "귀", icon: "👂" },
+        { w: "NOSE", ko: "노즈", mean: "코", icon: "👃" },
+        { w: "LIP", ko: "립", mean: "입술", icon: "👄" },
+        { w: "NECK", ko: "넥", mean: "목", icon: "🧣" },
+        { w: "ARM", ko: "암", mean: "팔", icon: "💪" },
+        { w: "LEG", ko: "레그", mean: "다리", icon: "🦵" },
+        { w: "HAIR", ko: "헤어", mean: "머리카락", icon: "💇" },
+        { w: "BACK", ko: "백", mean: "등", icon: "🔙" },
+        { w: "BONE", ko: "본", mean: "뼈", icon: "🦴" },
+        { w: "BABY", ko: "베이비", mean: "아기", icon: "👶" },
+        { w: "BOY", ko: "보이", mean: "소년", icon: "👦" },
+        { w: "GIRL", ko: "걸", mean: "소녀", icon: "👧" },
+        { w: "MAN", ko: "맨", mean: "남자", icon: "👨" },
+        { w: "KING", ko: "킹", mean: "왕", icon: "🤴" },
+        { w: "TIME", ko: "타임", mean: "시간", icon: "⏰" },
+        { w: "DAY", ko: "데이", mean: "낮·하루", icon: "🌞" },
+        { w: "WEEK", ko: "위크", mean: "주", icon: "📅" },
+        { w: "YEAR", ko: "이어", mean: "년", icon: "🗓️" },
+        { w: "ONE", ko: "원", mean: "숫자 1", icon: "1️⃣" },
+        { w: "TWO", ko: "투", mean: "숫자 2", icon: "2️⃣" },
+        { w: "FOUR", ko: "포", mean: "숫자 4", icon: "4️⃣" },
+        { w: "FIVE", ko: "파이브", mean: "숫자 5", icon: "5️⃣" },
+        { w: "SIX", ko: "식스", mean: "숫자 6", icon: "6️⃣" },
+        { w: "NINE", ko: "나인", mean: "숫자 9", icon: "9️⃣" },
+        { w: "TEN", ko: "텐", mean: "숫자 10", icon: "🔟" },
+        { w: "ZERO", ko: "제로", mean: "숫자 0", icon: "0️⃣" },
+        { w: "YES", ko: "예스", mean: "네", icon: "🙆" },
+        { w: "NO", ko: "노", mean: "아니요", icon: "🙅" },
+        { w: "OK", ko: "오케이", mean: "좋아요", icon: "👌" },
+        { w: "UP", ko: "업", mean: "위", icon: "⬆️" },
+        { w: "DOWN", ko: "다운", mean: "아래", icon: "⬇️" },
+        { w: "LEFT", ko: "레프트", mean: "왼쪽", icon: "⬅️" },
+        { w: "STOP", ko: "스톱", mean: "멈춤", icon: "🛑" },
+        { w: "OPEN", ko: "오픈", mean: "열다", icon: "🔓" },
+        { w: "LOCK", ko: "락", mean: "자물쇠", icon: "🔒" },
+        { w: "RUN", ko: "런", mean: "달리다", icon: "🏃" },
+        { w: "WALK", ko: "워크", mean: "걷다", icon: "🚶" },
+        { w: "SWIM", ko: "스윔", mean: "수영하다", icon: "🏊" },
+        { w: "SING", ko: "싱", mean: "노래하다", icon: "🎤" },
+        { w: "COOK", ko: "쿡", mean: "요리하다", icon: "👨‍🍳" },
+        { w: "READ", ko: "리드", mean: "읽다", icon: "📚" },
+        { w: "EAT", ko: "이트", mean: "먹다", icon: "🍽️" },
+        { w: "CALL", ko: "콜", mean: "전화하다", icon: "📞" },
+        { w: "LOVE", ko: "러브", mean: "사랑", icon: "❤️" },
+        { w: "GIFT", ko: "기프트", mean: "선물", icon: "🎁" },
+        { w: "FLAG", ko: "플래그", mean: "깃발", icon: "🚩" },
+        { w: "COIN", ko: "코인", mean: "동전", icon: "🪙" },
+        { w: "CARD", ko: "카드", mean: "카드", icon: "💳" },
+        { w: "MAIL", ko: "메일", mean: "우편", icon: "✉️" },
+        { w: "PUMP", ko: "펌프", mean: "펌프", icon: "⛽" },
+        { w: "TENT", ko: "텐트", mean: "텐트", icon: "⛺" },
+        { w: "GOLF", ko: "골프", mean: "골프", icon: "⛳" },
+        { w: "DRUM", ko: "드럼", mean: "북·드럼", icon: "🥁" },
+        { w: "FLUTE", ko: "플루트", mean: "플루트", icon: "🪈" },
+        { w: "MASK", ko: "마스크", mean: "마스크", icon: "😷" },
+        { w: "PILL", ko: "필", mean: "알약", icon: "💊" },
+        { w: "BYE", ko: "바이", mean: "안녕히 가세요", icon: "👋" },
+        { w: "BUY", ko: "바이", mean: "사다", icon: "🛍️" },
+        { w: "BUD", ko: "버드", mean: "꽃봉오리", icon: "🌱" },
+        { w: "BUG", ko: "버그", mean: "벌레", icon: "🐛" },
+        { w: "BUN", ko: "번", mean: "빵·번", icon: "🥯" },
+        { w: "INK", ko: "잉크", mean: "잉크", icon: "🖋️" },
+        { w: "INN", ko: "인", mean: "여관", icon: "🏨" },
+        { w: "ILL", ko: "일", mean: "아프다", icon: "🤒" },
+        { w: "JAR", ko: "자", mean: "유리병", icon: "🫙" },
+        { w: "JET", ko: "젯", mean: "제트기", icon: "✈️" },
+        { w: "JOB", ko: "잡", mean: "직업", icon: "💼" },
+        { w: "JOG", ko: "조그", mean: "조깅", icon: "🏃" },
+        { w: "JOY", ko: "조이", mean: "기쁨", icon: "😄" },
+        { w: "KID", ko: "키드", mean: "아이", icon: "🧒" },
+        { w: "KIT", ko: "킷", mean: "도구함", icon: "🧰" },
+        { w: "KNEE", ko: "니", mean: "무릎", icon: "🦵" },
+        { w: "KNOT", ko: "낫", mean: "매듭", icon: "🪢" },
+        { w: "NAP", ko: "냅", mean: "낮잠", icon: "😴" },
+        { w: "NET", ko: "넷", mean: "그물", icon: "🥅" },
+        { w: "NEW", ko: "뉴", mean: "새로운", icon: "✨" },
+        { w: "NOD", ko: "나드", mean: "끄덕이다", icon: "🙂" },
+        { w: "OAK", ko: "오크", mean: "참나무", icon: "🌳" },
+        { w: "OAR", ko: "오어", mean: "노(배)", icon: "🚣" },
+        { w: "OAT", ko: "오트", mean: "귀리", icon: "🌾" },
+        { w: "ODD", ko: "오드", mean: "이상하다", icon: "🤨" },
+        { w: "OIL", ko: "오일", mean: "기름", icon: "🫗" },
+        { w: "OLD", ko: "올드", mean: "오래된", icon: "🕰️" },
+        { w: "QUIZ", ko: "퀴즈", mean: "퀴즈", icon: "❓" },
+        { w: "URN", ko: "언", mean: "항아리", icon: "🏺" },
+        { w: "USE", ko: "유즈", mean: "사용하다", icon: "🛠️" },
+        { w: "VASE", ko: "베이스", mean: "꽃병", icon: "🏺" },
+        { w: "VEST", ko: "베스트", mean: "조끼", icon: "🦺" },
+        { w: "VET", ko: "벳", mean: "수의사", icon: "🩺" },
+        { w: "VIEW", ko: "뷰", mean: "풍경", icon: "🏞️" },
+        { w: "WAG", ko: "왜그", mean: "흔들다", icon: "🐕" },
+        { w: "WARM", ko: "웜", mean: "따뜻하다", icon: "☀️" },
+        { w: "WEB", ko: "웹", mean: "거미줄·웹", icon: "🕸️" },
+        { w: "WET", ko: "웻", mean: "젖다", icon: "💧" },
+        { w: "WIG", ko: "윅", mean: "가발", icon: "💇" },
+        { w: "WIN", ko: "윈", mean: "이기다", icon: "🏆" },
+        { w: "XRAY", ko: "엑스레이", mean: "엑스레이", icon: "🩻" },
+        { w: "YAM", ko: "얌", mean: "마·고구마", icon: "🍠" },
+        { w: "YARD", ko: "야드", mean: "마당", icon: "🏡" },
+        { w: "YAWN", ko: "욘", mean: "하품", icon: "🥱" },
+        { w: "YELL", ko: "옐", mean: "소리치다", icon: "🗣️" },
+        { w: "YOGA", ko: "요가", mean: "요가", icon: "🧘" },
+        { w: "YOU", ko: "유", mean: "당신", icon: "👉" },
+        { w: "ZIP", ko: "집", mean: "지퍼", icon: "🤐" },
+        { w: "ZONE", ko: "존", mean: "구역", icon: "📍" },
+        { w: "ZOOM", ko: "줌", mean: "확대하다", icon: "🔎" },
+        { w: "ABOUT", ko: "어바웃", mean: "약·대해", icon: "💬" },
+        { w: "AT", ko: "앳", mean: "~에서", icon: "📍" },
+        { w: "AXE", ko: "액스", mean: "도끼", icon: "🪓" },
+        { w: "DYE", ko: "다이", mean: "염색하다", icon: "🎨" },
+        { w: "EDGE", ko: "엣지", mean: "가장자리", icon: "📐" },
+        { w: "GYM", ko: "짐", mean: "체육관", icon: "🏋️" },
+        { w: "IF", ko: "이프", mean: "만약", icon: "❓" },
+        { w: "OX", ko: "옥스", mean: "황소", icon: "🐂" },
+        { w: "RYE", ko: "라이", mean: "호밀빵", icon: "🍞" },
+        { w: "UGLY", ko: "어글리", mean: "못생기다", icon: "👹" },
+        { w: "ECHO", ko: "에코", mean: "메아리", icon: "🔊" },
+        { w: "EMPTY", ko: "엠티", mean: "비어 있다", icon: "🫙" },
+        { w: "ALARM", ko: "알람", mean: "알람", icon: "⏰" },
+        { w: "AGAIN", ko: "어게인", mean: "다시", icon: "🔁" }
+      ],
+      normal: [
+        { w: "APPLE", ko: "애플", mean: "사과", icon: "🍎" },
+        { w: "GATE", ko: "게이트", mean: "대문", icon: "🚧" },
+        { w: "WATER", ko: "워터", mean: "물", icon: "💧" },
+        { w: "CHAIR", ko: "체어", mean: "의자", icon: "🪑" },
+        { w: "CHEESE", ko: "치즈", mean: "치즈", icon: "🧀" },
+        { w: "PHONE", ko: "폰", mean: "전화기", icon: "📱" },
+        { w: "PHOTO", ko: "포토", mean: "사진", icon: "📷" },
+        { w: "BREAD", ko: "브레드", mean: "빵", icon: "🍞" },
+        { w: "SLEEP", ko: "슬립", mean: "잠자다", icon: "😴" },
+        { w: "JUICE", ko: "주스", mean: "주스", icon: "🧃" },
+        { w: "QUEEN", ko: "퀸", mean: "여왕", icon: "👑" },
+        { w: "HELLO", ko: "헬로", mean: "안녕하세요", icon: "👋" },
+        { w: "CLOCK", ko: "클락", mean: "시계", icon: "⏰" },
+        { w: "WATCH", ko: "와치", mean: "손목시계", icon: "⌚" },
+        { w: "LEMON", ko: "레몬", mean: "레몬", icon: "🍋" },
+        { w: "GRAPE", ko: "그레이프", mean: "포도", icon: "🍇" },
+        { w: "MELON", ko: "멜론", mean: "멜론", icon: "🍈" },
+        { w: "ONION", ko: "어니언", mean: "양파", icon: "🧅" },
+        { w: "PIZZA", ko: "피자", mean: "피자", icon: "🍕" },
+        { w: "SALAD", ko: "샐러드", mean: "샐러드", icon: "🥗" },
+        { w: "HONEY", ko: "허니", mean: "꿀", icon: "🍯" },
+        { w: "TRAIN", ko: "트레인", mean: "기차", icon: "🚆" },
+        { w: "PLANE", ko: "플레인", mean: "비행기", icon: "✈️" },
+        { w: "HEART", ko: "하트", mean: "마음·심장", icon: "❤️" },
+        { w: "CLOUD", ko: "클라우드", mean: "구름", icon: "☁️" },
+        { w: "BEACH", ko: "비치", mean: "바닷가", icon: "🏖️" },
+        { w: "MUSIC", ko: "뮤직", mean: "음악", icon: "🎵" },
+        { w: "PIANO", ko: "피아노", mean: "피아노", icon: "🎹" },
+        { w: "SHIRT", ko: "셔츠", mean: "셔츠", icon: "👕" },
+        { w: "PANTS", ko: "팬츠", mean: "바지", icon: "👖" },
+        { w: "DRESS", ko: "드레스", mean: "원피스", icon: "👗" },
+        { w: "SMILE", ko: "스마일", mean: "미소", icon: "😊" },
+        { w: "PAPER", ko: "페이퍼", mean: "종이", icon: "📄" },
+        { w: "HOUSE", ko: "하우스", mean: "집", icon: "🏡" },
+        { w: "TABLE", ko: "테이블", mean: "식탁·책상", icon: "🪑" },
+        { w: "SPOON", ko: "스푼", mean: "숟가락", icon: "🥄" },
+        { w: "PLATE", ko: "플레이트", mean: "접시", icon: "🍽️" },
+        { w: "GLASS", ko: "글라스", mean: "유리컵", icon: "🥛" },
+        { w: "SUGAR", ko: "슈거", mean: "설탕", icon: "🍬" },
+        { w: "BUTTER", ko: "버터", mean: "버터", icon: "🧈" },
+        { w: "STEAK", ko: "스테이크", mean: "스테이크", icon: "🥩" },
+        { w: "PASTA", ko: "파스타", mean: "파스타", icon: "🍝" },
+        { w: "SUSHI", ko: "수시", mean: "초밥", icon: "🍣" },
+        { w: "CURRY", ko: "커리", mean: "카레", icon: "🍛" },
+        { w: "DONUT", ko: "도넛", mean: "도넛", icon: "🍩" },
+        { w: "COOKIE", ko: "쿠키", mean: "과자·쿠키", icon: "🍪" },
+        { w: "CANDY", ko: "캔디", mean: "사탕", icon: "🍬" },
+        { w: "MANGO", ko: "망고", mean: "망고", icon: "🥭" },
+        { w: "PEACH", ko: "피치", mean: "복숭아", icon: "🍑" },
+        { w: "CHERRY", ko: "체리", mean: "체리", icon: "🍒" },
+        { w: "CARROT", ko: "캐럿", mean: "당근", icon: "🥕" },
+        { w: "POTATO", ko: "포테이토", mean: "감자", icon: "🥔" },
+        { w: "TOMATO", ko: "토마토", mean: "토마토", icon: "🍅" },
+        { w: "GARLIC", ko: "갈릭", mean: "마늘", icon: "🧄" },
+        { w: "PEPPER", ko: "페퍼", mean: "고추·후추", icon: "🌶️" },
+        { w: "OLIVE", ko: "올리브", mean: "올리브", icon: "🫒" },
+        { w: "COFFEE", ko: "커피", mean: "커피", icon: "☕" },
+        { w: "YOGURT", ko: "요거트", mean: "요거트", icon: "🥛" },
+        { w: "TOAST", ko: "토스트", mean: "토스트", icon: "🍞" },
+        { w: "WAFFLE", ko: "와플", mean: "와플", icon: "🧇" },
+        { w: "SHRIMP", ko: "쉬림프", mean: "새우", icon: "🍤" },
+        { w: "OYSTER", ko: "오이스터", mean: "굴", icon: "🦪" },
+        { w: "SQUID", ko: "스퀴드", mean: "오징어", icon: "🦑" },
+        { w: "TIGER", ko: "타이거", mean: "호랑이", icon: "🐯" },
+        { w: "MONKEY", ko: "멍키", mean: "원숭이", icon: "🐵" },
+        { w: "RABBIT", ko: "래빗", mean: "토끼", icon: "🐰" },
+        { w: "MOUSE", ko: "마우스", mean: "생쥐", icon: "🐭" },
+        { w: "HORSE", ko: "홀스", mean: "말", icon: "🐴" },
+        { w: "SHEEP", ko: "쉽", mean: "양", icon: "🐑" },
+        { w: "GOAT", ko: "고트", mean: "염소", icon: "🐐" },
+        { w: "CAMEL", ko: "캐멀", mean: "낙타", icon: "🐫" },
+        { w: "ZEBRA", ko: "지브라", mean: "얼룩말", icon: "🦓" },
+        { w: "PANDA", ko: "판다", mean: "판다", icon: "🐼" },
+        { w: "KOALA", ko: "코알라", mean: "코알라", icon: "🐨" },
+        { w: "WHALE", ko: "웨일", mean: "고래", icon: "🐳" },
+        { w: "SHARK", ko: "샤크", mean: "상어", icon: "🦈" },
+        { w: "SNAKE", ko: "스네이크", mean: "뱀", icon: "🐍" },
+        { w: "TURTLE", ko: "터틀", mean: "거북이", icon: "🐢" },
+        { w: "SPIDER", ko: "스파이더", mean: "거미", icon: "🕷️" },
+        { w: "SNAIL", ko: "스네일", mean: "달팽이", icon: "🐌" },
+        { w: "FLOWER", ko: "플라워", mean: "꽃", icon: "🌸" },
+        { w: "CACTUS", ko: "캑터스", mean: "선인장", icon: "🌵" },
+        { w: "BAMBOO", ko: "뱀부", mean: "대나무", icon: "🎋" },
+        { w: "FOREST", ko: "포레스트", mean: "숲", icon: "🌳" },
+        { w: "ISLAND", ko: "아일랜드", mean: "섬", icon: "🏝️" },
+        { w: "DESERT", ko: "데저트", mean: "사막", icon: "🏜️" },
+        { w: "RIVER", ko: "리버", mean: "강", icon: "🌊" },
+        { w: "BRIDGE", ko: "브리지", mean: "다리", icon: "🌉" },
+        { w: "TOWER", ko: "타워", mean: "탑", icon: "🗼" },
+        { w: "CASTLE", ko: "캐슬", mean: "성", icon: "🏰" },
+        { w: "CHURCH", ko: "처치", mean: "교회", icon: "⛪" },
+        { w: "TEMPLE", ko: "템플", mean: "절·사원", icon: "🛕" },
+        { w: "SCHOOL", ko: "스쿨", mean: "학교", icon: "🏫" },
+        { w: "OFFICE", ko: "오피스", mean: "사무실", icon: "🏢" },
+        { w: "MARKET", ko: "마켓", mean: "시장", icon: "🛒" },
+        { w: "BAKERY", ko: "베이커리", mean: "빵집", icon: "🥐" },
+        { w: "HOTEL", ko: "호텔", mean: "호텔", icon: "🏨" },
+        { w: "STATION", ko: "스테이션", mean: "역·정거장", icon: "🚉" },
+        { w: "SUBWAY", ko: "서브웨이", mean: "지하철", icon: "🚇" },
+        { w: "TRUCK", ko: "트럭", mean: "트럭", icon: "🚚" },
+        { w: "SCOOTER", ko: "스쿠터", mean: "스쿠터", icon: "🛵" },
+        { w: "ROCKET", ko: "로켓", mean: "로켓", icon: "🚀" },
+        { w: "ANCHOR", ko: "앵커", mean: "닻", icon: "⚓" },
+        { w: "COMPASS", ko: "컴퍼스", mean: "나침반", icon: "🧭" },
+        { w: "HELMET", ko: "헬멧", mean: "헬멧", icon: "⛑️" },
+        { w: "JACKET", ko: "재킷", mean: "재킷", icon: "🧥" },
+        { w: "SKIRT", ko: "스커트", mean: "치마", icon: "👗" },
+        { w: "GLOVE", ko: "글러브", mean: "장갑", icon: "🧤" },
+        { w: "SCARF", ko: "스카프", mean: "목도리", icon: "🧣" },
+        { w: "BOOTS", ko: "부츠", mean: "장화·부츠", icon: "👢" },
+        { w: "PURSE", ko: "퍼스", mean: "지갑·가방", icon: "👛" },
+        { w: "CROWN", ko: "크라운", mean: "왕관", icon: "👑" },
+        { w: "MIRROR", ko: "미러", mean: "거울", icon: "🪞" },
+        { w: "PILLOW", ko: "필로우", mean: "베개", icon: "🛏️" },
+        { w: "TOWEL", ko: "타월", mean: "수건", icon: "🧻" },
+        { w: "SHOWER", ko: "샤워", mean: "샤워", icon: "🚿" },
+        { w: "TOILET", ko: "토일렛", mean: "화장실", icon: "🚽" },
+        { w: "BROOM", ko: "브룸", mean: "빗자루", icon: "🧹" },
+        { w: "BUCKET", ko: "버킷", mean: "양동이", icon: "🪣" },
+        { w: "CANDLE", ko: "캔들", mean: "양초", icon: "🕯️" },
+        { w: "LANTERN", ko: "랜턴", mean: "등불", icon: "🏮" },
+        { w: "HAMMER", ko: "해머", mean: "망치", icon: "🔨" },
+        { w: "WRENCH", ko: "렌치", mean: "스패너", icon: "🔧" },
+        { w: "SCREW", ko: "스크루", mean: "나사", icon: "🔩" },
+        { w: "MAGNET", ko: "매그넷", mean: "자석", icon: "🧲" },
+        { w: "BATTERY", ko: "배터리", mean: "건전지", icon: "🔋" },
+        { w: "CAMERA", ko: "카메라", mean: "카메라", icon: "📷" },
+        { w: "RADIO", ko: "라디오", mean: "라디오", icon: "📻" },
+        { w: "LAPTOP", ko: "랩탑", mean: "노트북", icon: "💻" },
+        { w: "SCREEN", ko: "스크린", mean: "화면", icon: "🖥️" },
+        { w: "CABLE", ko: "케이블", mean: "전선", icon: "🔌" },
+        { w: "PENCIL", ko: "펜슬", mean: "연필", icon: "✏️" },
+        { w: "RULER", ko: "룰러", mean: "자", icon: "📏" },
+        { w: "ERASER", ko: "이레이저", mean: "지우개", icon: "🧽" },
+        { w: "FOLDER", ko: "폴더", mean: "서류철", icon: "📁" },
+        { w: "TICKET", ko: "티켓", mean: "표·티켓", icon: "🎫" },
+        { w: "LETTER", ko: "레터", mean: "편지", icon: "✉️" },
+        { w: "STAMP", ko: "스탬프", mean: "우표·도장", icon: "📮" },
+        { w: "WALLET", ko: "월렛", mean: "지갑", icon: "👛" },
+        { w: "MONEY", ko: "머니", mean: "돈", icon: "💵" },
+        { w: "DOLLAR", ko: "달러", mean: "달러", icon: "💲" },
+        { w: "DOCTOR", ko: "닥터", mean: "의사", icon: "👨‍⚕️" },
+        { w: "NURSE", ko: "너스", mean: "간호사", icon: "👩‍⚕️" },
+        { w: "POLICE", ko: "폴리스", mean: "경찰", icon: "👮" },
+        { w: "FARMER", ko: "파머", mean: "농부", icon: "🧑‍🌾" },
+        { w: "PILOT", ko: "파일럿", mean: "조종사", icon: "🧑‍✈️" },
+        { w: "SINGER", ko: "싱어", mean: "가수", icon: "🧑‍🎤" },
+        { w: "DANCER", ko: "댄서", mean: "무용가", icon: "💃" },
+        { w: "FRIEND", ko: "프렌드", mean: "친구", icon: "🧑‍🤝‍🧑" },
+        { w: "FAMILY", ko: "패밀리", mean: "가족", icon: "👨‍👩‍👧‍👦" },
+        { w: "MOTHER", ko: "머더", mean: "어머니", icon: "👩" },
+        { w: "FATHER", ko: "파더", mean: "아버지", icon: "👨" },
+        { w: "SISTER", ko: "시스터", mean: "자매", icon: "👧" },
+        { w: "BROTHER", ko: "브라더", mean: "형제", icon: "👦" },
+        { w: "HAPPY", ko: "해피", mean: "행복하다", icon: "😄" },
+        { w: "ANGRY", ko: "앵그리", mean: "화나다", icon: "😠" },
+        { w: "SCARED", ko: "스케어드", mean: "무섭다", icon: "😨" },
+        { w: "TIRED", ko: "타이어드", mean: "피곤하다", icon: "🥱" },
+        { w: "SORRY", ko: "쏘리", mean: "미안해요", icon: "🙏" },
+        { w: "THANK", ko: "땡크", mean: "고맙다", icon: "🙏" },
+        { w: "PLEASE", ko: "플리즈", mean: "부탁해요", icon: "🤲" },
+        { w: "GREEN", ko: "그린", mean: "초록색", icon: "🟢" },
+        { w: "YELLOW", ko: "옐로우", mean: "노란색", icon: "🟡" },
+        { w: "PURPLE", ko: "퍼플", mean: "보라색", icon: "🟣" },
+        { w: "ORANGE", ko: "오렌지", mean: "주황색", icon: "🟠" },
+        { w: "BLACK", ko: "블랙", mean: "검은색", icon: "⚫" },
+        { w: "WHITE", ko: "화이트", mean: "흰색", icon: "⚪" },
+        { w: "BROWN", ko: "브라운", mean: "갈색", icon: "🟤" },
+        { w: "THREE", ko: "쓰리", mean: "숫자 3", icon: "3️⃣" },
+        { w: "SEVEN", ko: "세븐", mean: "숫자 7", icon: "7️⃣" },
+        { w: "EIGHT", ko: "에이트", mean: "숫자 8", icon: "8️⃣" },
+        { w: "WINTER", ko: "윈터", mean: "겨울", icon: "⛄" },
+        { w: "SPRING", ko: "스프링", mean: "봄", icon: "🌷" },
+        { w: "SUMMER", ko: "서머", mean: "여름", icon: "🏖️" },
+        { w: "AUTUMN", ko: "오텀", mean: "가을", icon: "🍂" },
+        { w: "MORNING", ko: "모닝", mean: "아침", icon: "🌅" },
+        { w: "NIGHT", ko: "나이트", mean: "밤", icon: "🌃" },
+        { w: "SUNSET", ko: "선셋", mean: "노을", icon: "🌇" },
+        { w: "PARTY", ko: "파티", mean: "파티", icon: "🎉" },
+        { w: "DANCE", ko: "댄스", mean: "춤추다", icon: "💃" },
+        { w: "GUITAR", ko: "기타", mean: "기타", icon: "🎸" },
+        { w: "VIOLIN", ko: "바이올린", mean: "바이올린", icon: "🎻" },
+        { w: "MOVIE", ko: "무비", mean: "영화", icon: "🎬" },
+        { w: "SOCCER", ko: "사커", mean: "축구", icon: "⚽" },
+        { w: "TENNIS", ko: "테니스", mean: "테니스", icon: "🎾" },
+        { w: "BOXING", ko: "복싱", mean: "권투", icon: "🥊" },
+        { w: "MEDAL", ko: "메달", mean: "메달", icon: "🏅" },
+        { w: "TROPHY", ko: "트로피", mean: "트로피", icon: "🏆" },
+        { w: "PUZZLE", ko: "퍼즐", mean: "퍼즐", icon: "🧩" },
+        { w: "ROBOT", ko: "로봇", mean: "로봇", icon: "🤖" },
+        { w: "GHOST", ko: "고스트", mean: "유령", icon: "👻" },
+        { w: "BLADE", ko: "블레이드", mean: "칼날", icon: "🔪" },
+        { w: "BLINK", ko: "블링크", mean: "눈 깜빡임", icon: "😉" },
+        { w: "BLOCK", ko: "블록", mean: "블록", icon: "🧱" },
+        { w: "BLOOM", ko: "블룸", mean: "꽃피다", icon: "🌸" },
+        { w: "BLOUSE", ko: "블라우스", mean: "블라우스", icon: "👚" },
+        { w: "BUBBLE", ko: "버블", mean: "비눗방울", icon: "🫧" },
+        { w: "BUILD", ko: "빌드", mean: "짓다", icon: "🏗️" },
+        { w: "BURGER", ko: "버거", mean: "햄버거", icon: "🍔" },
+        { w: "BUTTON", ko: "버튼", mean: "단추", icon: "🔘" },
+        { w: "BULB", ko: "벌브", mean: "전구", icon: "💡" },
+        { w: "CLAIM", ko: "클레임", mean: "요구하다", icon: "📋" },
+        { w: "CLEAN", ko: "클린", mean: "깨끗하다", icon: "🫧" },
+        { w: "CLIMB", ko: "클라임", mean: "오르다", icon: "🧗" },
+        { w: "CLOSE", ko: "클로즈", mean: "닫다", icon: "🔒" },
+        { w: "CRANE", ko: "크레인", mean: "두루미·기중기", icon: "🏗️" },
+        { w: "CREAM", ko: "크림", mean: "크림", icon: "🍦" },
+        { w: "DREAM", ko: "드림", mean: "꿈", icon: "💭" },
+        { w: "DRINK", ko: "드링크", mean: "마시다", icon: "🥤" },
+        { w: "DRIVE", ko: "드라이브", mean: "운전하다", icon: "🚗" },
+        { w: "FLASH", ko: "플래시", mean: "번쩍임", icon: "⚡" },
+        { w: "FLOOR", ko: "플로어", mean: "바닥", icon: "🏠" },
+        { w: "FRESH", ko: "프레쉬", mean: "신선하다", icon: "🥬" },
+        { w: "FRUIT", ko: "프루트", mean: "과일", icon: "🍇" },
+        { w: "GLOBE", ko: "글로브", mean: "지구본", icon: "🌍" },
+        { w: "GLUE", ko: "글루", mean: "풀", icon: "🧴" },
+        { w: "GRASS", ko: "그래스", mean: "잔디", icon: "🌿" },
+        { w: "GROUP", ko: "그룹", mean: "모임", icon: "👥" },
+        { w: "IDEA", ko: "아이디어", mean: "생각", icon: "💡" },
+        { w: "IGLOO", ko: "이글루", mean: "얼음집", icon: "🧊" },
+        { w: "IMAGE", ko: "이미지", mean: "사진·그림", icon: "🖼️" },
+        { w: "IRON", ko: "아이언", mean: "다리미·쇠", icon: "🔩" },
+        { w: "ITEM", ko: "아이템", mean: "물건", icon: "📦" },
+        { w: "JAZZ", ko: "재즈", mean: "재즈", icon: "🎷" },
+        { w: "JEANS", ko: "진스", mean: "청바지", icon: "👖" },
+        { w: "JEEP", ko: "지프", mean: "지프차", icon: "🚙" },
+        { w: "JELLY", ko: "젤리", mean: "젤리", icon: "🍮" },
+        { w: "JEWEL", ko: "주얼", mean: "보석", icon: "💎" },
+        { w: "JOKE", ko: "조크", mean: "농담", icon: "😂" },
+        { w: "JUDGE", ko: "저지", mean: "판사", icon: "🧑‍⚖️" },
+        { w: "JUNE", ko: "준", mean: "6월", icon: "🗓️" },
+        { w: "KETTLE", ko: "케틀", mean: "주전자", icon: "🫖" },
+        { w: "KNIGHT", ko: "나이트", mean: "기사", icon: "🛡️" },
+        { w: "KNOCK", ko: "녹", mean: "두드리다", icon: "🚪" },
+        { w: "NAIL", ko: "네일", mean: "손톱·못", icon: "💅" },
+        { w: "NEEDLE", ko: "니들", mean: "바늘", icon: "🪡" },
+        { w: "NOODLE", ko: "누들", mean: "국수", icon: "🍜" },
+        { w: "NUMBER", ko: "넘버", mean: "숫자", icon: "🔢" },
+        { w: "NUTMEG", ko: "넛메그", mean: "육두구", icon: "🌰" },
+        { w: "OCEAN", ko: "오션", mean: "큰 바다", icon: "🌊" },
+        { w: "OFFER", ko: "오퍼", mean: "제안", icon: "🤝" },
+        { w: "OPERA", ko: "오페라", mean: "오페라", icon: "🎭" },
+        { w: "ORBIT", ko: "오르빗", mean: "궤도", icon: "🪐" },
+        { w: "ORDER", ko: "오더", mean: "주문", icon: "🧾" },
+        { w: "PRICE", ko: "프라이스", mean: "가격", icon: "💲" },
+        { w: "PRINT", ko: "프린트", mean: "인쇄", icon: "🖨️" },
+        { w: "QUICK", ko: "퀵", mean: "빠르다", icon: "⚡" },
+        { w: "QUIET", ko: "콰이어트", mean: "조용하다", icon: "🤫" },
+        { w: "QUILT", ko: "퀼트", mean: "누비이불", icon: "🛏️" },
+        { w: "SKATE", ko: "스케이트", mean: "스케이트", icon: "⛸️" },
+        { w: "SLIDE", ko: "슬라이드", mean: "미끄럼틀", icon: "🛝" },
+        { w: "SMART", ko: "스마트", mean: "똑똑하다", icon: "🧠" },
+        { w: "SMOKE", ko: "스모크", mean: "연기", icon: "💨" },
+        { w: "SNACK", ko: "스낵", mean: "간식", icon: "🍿" },
+        { w: "SPACE", ko: "스페이스", mean: "우주", icon: "🚀" },
+        { w: "SWEET", ko: "스위트", mean: "달콤하다", icon: "🍬" },
+        { w: "THUMB", ko: "썸", mean: "엄지손가락", icon: "👍" },
+        { w: "TWINS", ko: "트윈스", mean: "쌍둥이", icon: "👯" },
+        { w: "UNCLE", ko: "엉클", mean: "삼촌", icon: "👨" },
+        { w: "UNDER", ko: "언더", mean: "아래에", icon: "⬇️" },
+        { w: "VALLEY", ko: "밸리", mean: "계곡", icon: "🏞️" },
+        { w: "VIDEO", ko: "비디오", mean: "영상", icon: "📹" },
+        { w: "VOICE", ko: "보이스", mean: "목소리", icon: "🗣️" },
+        { w: "WHEEL", ko: "휠", mean: "바퀴", icon: "🛞" },
+        { w: "WHISKEY", ko: "위스키", mean: "위스키", icon: "🥃" },
+        { w: "WRITE", ko: "라이트", mean: "쓰다", icon: "✍️" },
+        { w: "WRONG", ko: "롱", mean: "틀리다", icon: "❌" },
+        { w: "YACHT", ko: "요트", mean: "요트", icon: "⛵" },
+        { w: "YOUNG", ko: "영", mean: "젊다", icon: "🧒" },
+        { w: "YOUTH", ko: "유스", mean: "청춘", icon: "🌟" },
+        { w: "ZIPPER", ko: "지퍼", mean: "지퍼", icon: "🤐" },
+        { w: "ADULT", ko: "어덜트", mean: "어른", icon: "🧑" },
+        { w: "ATTIC", ko: "애틱", mean: "다락방", icon: "🏠" },
+        { w: "AWAKE", ko: "어웨이크", mean: "깨어 있다", icon: "😳" },
+        { w: "DWARF", ko: "드워프", mean: "난쟁이", icon: "🧙" },
+        { w: "EQUAL", ko: "이퀄", mean: "같다", icon: "🟰" },
+        { w: "GENTLE", ko: "젠틀", mean: "다정하다", icon: "🤝" },
+        { w: "HURRY", ko: "허리", mean: "서두르다", icon: "🏃" },
+        { w: "IVORY", ko: "아이보리", mean: "상아색", icon: "🦷" },
+        { w: "JIGSAW", ko: "직소", mean: "직소퍼즐", icon: "🧩" },
+        { w: "OBJECT", ko: "오브젝트", mean: "물건", icon: "📦" },
+        { w: "OMELET", ko: "오믈렛", mean: "오믈렛", icon: "🍳" },
+        { w: "OTTER", ko: "오터", mean: "수달", icon: "🦦" },
+        { w: "OUTSIDE", ko: "아웃사이드", mean: "바깥", icon: "🌳" },
+        { w: "TYPE", ko: "타입", mean: "글자 치다", icon: "⌨️" }
+      ],
+      hard: [
+        { w: "BANANA", ko: "바나나", mean: "바나나", icon: "🍌" },
+        { w: "AVOCADO", ko: "아보카도", mean: "아보카도", icon: "🥑" },
+        { w: "BROCCOLI", ko: "브로콜리", mean: "브로콜리", icon: "🥦" },
+        { w: "CUCUMBER", ko: "큐컴버", mean: "오이", icon: "🥒" },
+        { w: "EGGPLANT", ko: "에그플랜트", mean: "가지", icon: "🍆" },
+        { w: "MUSHROOM", ko: "머쉬룸", mean: "버섯", icon: "🍄" },
+        { w: "PINEAPPLE", ko: "파인애플", mean: "파인애플", icon: "🍍" },
+        { w: "COCONUT", ko: "코코넛", mean: "코코넛", icon: "🥥" },
+        { w: "STRAWBERRY", ko: "스트로베리", mean: "딸기", icon: "🍓" },
+        { w: "BLUEBERRY", ko: "블루베리", mean: "블루베리", icon: "🫐" },
+        { w: "WATERMELON", ko: "워터멜론", mean: "수박", icon: "🍉" },
+        { w: "CHOCOLATE", ko: "초콜릿", mean: "초콜릿", icon: "🍫" },
+        { w: "ICECREAM", ko: "아이스크림", mean: "아이스크림", icon: "🍦" },
+        { w: "SANDWICH", ko: "샌드위치", mean: "샌드위치", icon: "🥪" },
+        { w: "HAMBURGER", ko: "햄버거", mean: "햄버거", icon: "🍔" },
+        { w: "PANCAKE", ko: "팬케이크", mean: "팬케이크", icon: "🥞" },
+        { w: "SPAGHETTI", ko: "스파게티", mean: "스파게티", icon: "🍝" },
+        { w: "DUMPLING", ko: "덤플링", mean: "만두", icon: "🥟" },
+        { w: "POPCORN", ko: "팝콘", mean: "팝콘", icon: "🍿" },
+        { w: "CUPCAKE", ko: "컵케이크", mean: "컵케이크", icon: "🧁" },
+        { w: "CROISSANT", ko: "크루아상", mean: "크루아상", icon: "🥐" },
+        { w: "BAGUETTE", ko: "바게트", mean: "바게트", icon: "🥖" },
+        { w: "PRETZEL", ko: "프레첼", mean: "프레첼", icon: "🥨" },
+        { w: "CHAMPAGNE", ko: "샴페인", mean: "샴페인", icon: "🍾" },
+        { w: "ELEPHANT", ko: "엘리펀트", mean: "코끼리", icon: "🐘" },
+        { w: "GIRAFFE", ko: "지라프", mean: "기린", icon: "🦒" },
+        { w: "KANGAROO", ko: "캥거루", mean: "캥거루", icon: "🦘" },
+        { w: "PENGUIN", ko: "펭귄", mean: "펭귄", icon: "🐧" },
+        { w: "DOLPHIN", ko: "돌핀", mean: "돌고래", icon: "🐬" },
+        { w: "OCTOPUS", ko: "옥토퍼스", mean: "문어", icon: "🐙" },
+        { w: "BUTTERFLY", ko: "버터플라이", mean: "나비", icon: "🦋" },
+        { w: "LADYBUG", ko: "레이디버그", mean: "무당벌레", icon: "🐞" },
+        { w: "SCORPION", ko: "스콜피온", mean: "전갈", icon: "🦂" },
+        { w: "CROCODILE", ko: "크로커다일", mean: "악어", icon: "🐊" },
+        { w: "FLAMINGO", ko: "플라밍고", mean: "홍학", icon: "🦩" },
+        { w: "PEACOCK", ko: "피콕", mean: "공작새", icon: "🦚" },
+        { w: "SQUIRREL", ko: "스쿼럴", mean: "다람쥐", icon: "🐿️" },
+        { w: "HEDGEHOG", ko: "헤지혹", mean: "고슴도치", icon: "🦔" },
+        { w: "HIPPO", ko: "히포", mean: "하마", icon: "🦛" },
+        { w: "RHINO", ko: "라이노", mean: "코뿔소", icon: "🦏" },
+        { w: "GORILLA", ko: "고릴라", mean: "고릴라", icon: "🦍" },
+        { w: "ROOSTER", ko: "루스터", mean: "수탉", icon: "🐓" },
+        { w: "PARROT", ko: "패럿", mean: "앵무새", icon: "🦜" },
+        { w: "SWAN", ko: "스완", mean: "백조", icon: "🦢" },
+        { w: "LOBSTER", ko: "랍스터", mean: "바닷가재", icon: "🦞" },
+        { w: "JELLYFISH", ko: "젤리피쉬", mean: "해파리", icon: "🪼" },
+        { w: "MOSQUITO", ko: "모스키토", mean: "모기", icon: "🦟" },
+        { w: "SUNFLOWER", ko: "선플라워", mean: "해바라기", icon: "🌻" },
+        { w: "HIBISCUS", ko: "히비스커스", mean: "무궁화·꽃", icon: "🌺" },
+        { w: "BLOSSOM", ko: "블러썸", mean: "벚꽃", icon: "🌸" },
+        { w: "MOUNTAIN", ko: "마운틴", mean: "산", icon: "⛰️" },
+        { w: "VOLCANO", ko: "볼케이노", mean: "화산", icon: "🌋" },
+        { w: "RAINBOW", ko: "레인보우", mean: "무지개", icon: "🌈" },
+        { w: "LIGHTNING", ko: "라이트닝", mean: "번개", icon: "⚡" },
+        { w: "UMBRELLA", ko: "엄브렐라", mean: "우산", icon: "☂️" },
+        { w: "TORNADO", ko: "토네이도", mean: "회오리", icon: "🌪️" },
+        { w: "THERMOMETER", ko: "써모미터", mean: "온도계", icon: "🌡️" },
+        { w: "TELESCOPE", ko: "텔레스코프", mean: "망원경", icon: "🔭" },
+        { w: "MICROSCOPE", ko: "마이크로스코프", mean: "현미경", icon: "🔬" },
+        { w: "SATELLITE", ko: "새틀라이트", mean: "인공위성", icon: "🛰️" },
+        { w: "AIRPLANE", ko: "에어플레인", mean: "비행기", icon: "✈️" },
+        { w: "HELICOPTER", ko: "헬리콥터", mean: "헬리콥터", icon: "🚁" },
+        { w: "AMBULANCE", ko: "앰뷸런스", mean: "구급차", icon: "🚑" },
+        { w: "FIRETRUCK", ko: "파이어트럭", mean: "소방차", icon: "🚒" },
+        { w: "BICYCLE", ko: "바이시클", mean: "자전거", icon: "🚲" },
+        { w: "MOTORCYCLE", ko: "모터사이클", mean: "오토바이", icon: "🏍️" },
+        { w: "SAILBOAT", ko: "세일보트", mean: "요트", icon: "⛵" },
+        { w: "TRAFFIC", ko: "트래픽", mean: "신호등·교통", icon: "🚦" },
+        { w: "PASSPORT", ko: "패스포트", mean: "여권", icon: "🛂" },
+        { w: "LUGGAGE", ko: "러기지", mean: "여행가방", icon: "🧳" },
+        { w: "SUITCASE", ko: "수트케이스", mean: "캐리어", icon: "🧳" },
+        { w: "BACKPACK", ko: "백팩", mean: "배낭", icon: "🎒" },
+        { w: "SHOPPING", ko: "쇼핑", mean: "장보기", icon: "🛍️" },
+        { w: "SUPERMARKET", ko: "슈퍼마켓", mean: "슈퍼마켓", icon: "🛒" },
+        { w: "RESTAURANT", ko: "레스토랑", mean: "식당", icon: "🍽️" },
+        { w: "HOSPITAL", ko: "하스피털", mean: "병원", icon: "🏥" },
+        { w: "PHARMACY", ko: "파머시", mean: "약국", icon: "💊" },
+        { w: "LIBRARY", ko: "라이브러리", mean: "도서관", icon: "📚" },
+        { w: "MUSEUM", ko: "뮤지엄", mean: "박물관", icon: "🏛️" },
+        { w: "STADIUM", ko: "스타디움", mean: "경기장", icon: "🏟️" },
+        { w: "FACTORY", ko: "팩토리", mean: "공장", icon: "🏭" },
+        { w: "AIRPORT", ko: "에어포트", mean: "공항", icon: "🛫" },
+        { w: "APARTMENT", ko: "아파트먼트", mean: "아파트", icon: "🏢" },
+        { w: "BATHROOM", ko: "배스룸", mean: "화장실·욕실", icon: "🛁" },
+        { w: "KITCHEN", ko: "키친", mean: "부엌", icon: "🍳" },
+        { w: "BEDROOM", ko: "베드룸", mean: "침실", icon: "🛏️" },
+        { w: "TELEVISION", ko: "텔레비전", mean: "텔레비전", icon: "📺" },
+        { w: "COMPUTER", ko: "컴퓨터", mean: "컴퓨터", icon: "💻" },
+        { w: "KEYBOARD", ko: "키보드", mean: "키보드", icon: "⌨️" },
+        { w: "PRINTER", ko: "프린터", mean: "프린터", icon: "🖨️" },
+        { w: "HEADPHONE", ko: "헤드폰", mean: "헤드폰", icon: "🎧" },
+        { w: "MICROPHONE", ko: "마이크로폰", mean: "마이크", icon: "🎤" },
+        { w: "SPEAKER", ko: "스피커", mean: "스피커", icon: "🔊" },
+        { w: "SMARTPHONE", ko: "스마트폰", mean: "스마트폰", icon: "📱" },
+        { w: "CALCULATOR", ko: "캘큘레이터", mean: "계산기", icon: "🧮" },
+        { w: "CALENDAR", ko: "캘린더", mean: "달력", icon: "📅" },
+        { w: "NEWSPAPER", ko: "뉴스페이퍼", mean: "신문", icon: "📰" },
+        { w: "MAGAZINE", ko: "매거진", mean: "잡지", icon: "📖" },
+        { w: "NOTEBOOK", ko: "노트북", mean: "공책", icon: "📓" },
+        { w: "SCISSORS", ko: "시저스", mean: "가위", icon: "✂️" },
+        { w: "CLIPBOARD", ko: "클립보드", mean: "클립보드", icon: "📋" },
+        { w: "BOOKMARK", ko: "북마크", mean: "책갈피", icon: "🔖" },
+        { w: "ENVELOPE", ko: "엔벨롭", mean: "편지봉투", icon: "✉️" },
+        { w: "PACKAGE", ko: "패키지", mean: "택배 상자", icon: "📦" },
+        { w: "TOOTHBRUSH", ko: "투스브러쉬", mean: "칫솔", icon: "🪥" },
+        { w: "MEDICINE", ko: "메디슨", mean: "약", icon: "💊" },
+        { w: "BANDAGE", ko: "밴디지", mean: "반창고", icon: "🩹" },
+        { w: "STETHOSCOPE", ko: "스테토스코프", mean: "청진기", icon: "🩺" },
+        { w: "WHEELCHAIR", ko: "휠체어", mean: "휠체어", icon: "♿" },
+        { w: "GLASSES", ko: "글래시스", mean: "안경", icon: "👓" },
+        { w: "SUNGLASSES", ko: "선글라스", mean: "선글라스", icon: "🕶️" },
+        { w: "LIPSTICK", ko: "립스틱", mean: "립스틱", icon: "💄" },
+        { w: "NECKLACE", ko: "네클리스", mean: "목걸이", icon: "📿" },
+        { w: "DIAMOND", ko: "다이아몬드", mean: "보석", icon: "💎" },
+        { w: "NECKTIE", ko: "넥타이", mean: "넥타이", icon: "👔" },
+        { w: "SWEATER", ko: "스웨터", mean: "스웨터", icon: "🧶" },
+        { w: "SLIPPER", ko: "슬리퍼", mean: "실내화", icon: "🥿" },
+        { w: "SANDALS", ko: "샌들스", mean: "샌들", icon: "👡" },
+        { w: "BALLOON", ko: "벌룬", mean: "풍선", icon: "🎈" },
+        { w: "BIRTHDAY", ko: "버스데이", mean: "생일", icon: "🎂" },
+        { w: "FIREWORK", ko: "파이어워크", mean: "불꽃놀이", icon: "🎆" },
+        { w: "CHRISTMAS", ko: "크리스마스", mean: "성탄절", icon: "🎄" },
+        { w: "PRESENT", ko: "프레젠트", mean: "선물", icon: "🎁" },
+        { w: "RIBBON", ko: "리본", mean: "리본", icon: "🎀" },
+        { w: "BASKETBALL", ko: "배스킷볼", mean: "농구", icon: "🏀" },
+        { w: "BASEBALL", ko: "베이스볼", mean: "야구", icon: "⚾" },
+        { w: "VOLLEYBALL", ko: "발리볼", mean: "배구", icon: "🏐" },
+        { w: "BADMINTON", ko: "배드민턴", mean: "배드민턴", icon: "🏸" },
+        { w: "PINGPONG", ko: "핑퐁", mean: "탁구", icon: "🏓" },
+        { w: "BOWLING", ko: "볼링", mean: "볼링", icon: "🎳" },
+        { w: "SKATING", ko: "스케이팅", mean: "스케이트", icon: "⛸️" },
+        { w: "CYCLING", ko: "사이클링", mean: "자전거 타기", icon: "🚴" },
+        { w: "CLIMBING", ko: "클라이밍", mean: "등산", icon: "🧗" },
+        { w: "FISHING", ko: "피싱", mean: "낚시", icon: "🎣" },
+        { w: "CAMPING", ko: "캠핑", mean: "캠핑", icon: "⛺" },
+        { w: "SWIMMING", ko: "스위밍", mean: "수영", icon: "🏊" },
+        { w: "RUNNING", ko: "러닝", mean: "달리기", icon: "🏃" },
+        { w: "TRUMPET", ko: "트럼펫", mean: "트럼펫", icon: "🎺" },
+        { w: "SAXOPHONE", ko: "색소폰", mean: "색소폰", icon: "🎷" },
+        { w: "ACCORDION", ko: "아코디언", mean: "아코디언", icon: "🪗" },
+        { w: "PAINTING", ko: "페인팅", mean: "그림", icon: "🎨" },
+        { w: "SCULPTURE", ko: "스컬프처", mean: "조각", icon: "🗿" },
+        { w: "THEATER", ko: "시어터", mean: "극장", icon: "🎭" },
+        { w: "CONCERT", ko: "콘서트", mean: "음악회", icon: "🎶" },
+        { w: "VACATION", ko: "베이케이션", mean: "휴가", icon: "🏝️" },
+        { w: "HOLIDAY", ko: "할리데이", mean: "공휴일", icon: "🎊" },
+        { w: "WEDDING", ko: "웨딩", mean: "결혼식", icon: "💒" },
+        { w: "GRADUATE", ko: "그래주에이트", mean: "졸업하다", icon: "🎓" },
+        { w: "TEACHER", ko: "티처", mean: "선생님", icon: "👩‍🏫" },
+        { w: "STUDENT", ko: "스튜던트", mean: "학생", icon: "🧑‍🎓" },
+        { w: "ENGINEER", ko: "엔지니어", mean: "기술자", icon: "👷" },
+        { w: "ASTRONAUT", ko: "애스트로넛", mean: "우주비행사", icon: "🧑‍🚀" },
+        { w: "DETECTIVE", ko: "디텍티브", mean: "탐정", icon: "🕵️" },
+        { w: "GRANDMA", ko: "그랜마", mean: "할머니", icon: "👵" },
+        { w: "GRANDPA", ko: "그랜파", mean: "할아버지", icon: "👴" },
+        { w: "CHILDREN", ko: "칠드런", mean: "어린이들", icon: "🧒" },
+        { w: "BEAUTIFUL", ko: "뷰티풀", mean: "아름답다", icon: "🌺" },
+        { w: "DELICIOUS", ko: "딜리셔스", mean: "맛있다", icon: "😋" },
+        { w: "WONDERFUL", ko: "원더풀", mean: "훌륭하다", icon: "🌟" },
+        { w: "THANKFUL", ko: "땡크풀", mean: "감사하다", icon: "🙏" },
+        { w: "CELEBRATE", ko: "셀러브레이트", mean: "축하하다", icon: "🥳" },
+        { w: "REMEMBER", ko: "리멤버", mean: "기억하다", icon: "🧠" },
+        { w: "TOGETHER", ko: "투게더", mean: "함께", icon: "🤝" },
+        { w: "SUNSHINE", ko: "선샤인", mean: "햇살", icon: "☀️" },
+        { w: "STARLIGHT", ko: "스타라이트", mean: "별빛", icon: "✨" },
+        { w: "MOONLIGHT", ko: "문라이트", mean: "달빛", icon: "🌙" },
+        { w: "MIDNIGHT", ko: "미드나잇", mean: "자정", icon: "🕛" },
+        { w: "AFTERNOON", ko: "애프터눈", mean: "오후", icon: "🌤️" },
+        { w: "YESTERDAY", ko: "예스터데이", mean: "어제", icon: "⏪" },
+        { w: "TOMORROW", ko: "투모로우", mean: "내일", icon: "⏩" },
+        { w: "EVERYDAY", ko: "에브리데이", mean: "매일", icon: "🔁" },
+        { w: "SURPRISE", ko: "서프라이즈", mean: "깜짝 선물", icon: "😲" },
+        { w: "QUESTION", ko: "퀘스천", mean: "질문", icon: "❓" },
+        { w: "ANSWER", ko: "앤서", mean: "정답", icon: "✅" },
+        { w: "EXERCISE", ko: "엑서사이즈", mean: "운동", icon: "🏋️" },
+        { w: "BREAKFAST", ko: "브렉퍼스트", mean: "아침밥", icon: "🍳" },
+        { w: "DINNER", ko: "디너", mean: "저녁밥", icon: "🍽️" },
+        { w: "RESTROOM", ko: "레스트룸", mean: "화장실", icon: "🚻" },
+        { w: "ELEVATOR", ko: "엘리베이터", mean: "승강기", icon: "🛗" },
+        { w: "ESCALATOR", ko: "에스컬레이터", mean: "에스컬레이터", icon: "↗️" },
+        { w: "BLANKET", ko: "블랭킷", mean: "담요", icon: "🛏️" },
+        { w: "BLENDER", ko: "블렌더", mean: "믹서기", icon: "🥤" },
+        { w: "BRACELET", ko: "브레이슬릿", mean: "팔찌", icon: "📿" },
+        { w: "BUILDING", ko: "빌딩", mean: "건물", icon: "🏢" },
+        { w: "BUSINESS", ko: "비즈니스", mean: "사업", icon: "💼" },
+        { w: "CHARACTER", ko: "캐릭터", mean: "등장인물", icon: "🎭" },
+        { w: "DENTIST", ko: "덴티스트", mean: "치과의사", icon: "🦷" },
+        { w: "DINOSAUR", ko: "다이노소어", mean: "공룡", icon: "🦖" },
+        { w: "ENTRANCE", ko: "엔트런스", mean: "입구", icon: "🚪" },
+        { w: "FESTIVAL", ko: "페스티벌", mean: "축제", icon: "🎪" },
+        { w: "FOUNTAIN", ko: "파운틴", mean: "분수", icon: "⛲" },
+        { w: "FURNITURE", ko: "퍼니처", mean: "가구", icon: "🛋️" },
+        { w: "GARDENING", ko: "가드닝", mean: "원예", icon: "🪴" },
+        { w: "GROCERY", ko: "그로서리", mean: "식료품점", icon: "🛒" },
+        { w: "HAMMOCK", ko: "해먹", mean: "해먹", icon: "🛌" },
+        { w: "HARBOR", ko: "하버", mean: "항구", icon: "⚓" },
+        { w: "INSECT", ko: "인섹트", mean: "곤충", icon: "🪲" },
+        { w: "INTERNET", ko: "인터넷", mean: "인터넷", icon: "🌐" },
+        { w: "INTERVIEW", ko: "인터뷰", mean: "면담", icon: "🎙️" },
+        { w: "JOURNEY", ko: "저니", mean: "여정", icon: "🧭" },
+        { w: "KITCHENWARE", ko: "키친웨어", mean: "주방용품", icon: "🍳" },
+        { w: "LANGUAGE", ko: "랭귀지", mean: "언어", icon: "🗣️" },
+        { w: "LAUNDRY", ko: "론드리", mean: "빨래", icon: "🧺" },
+        { w: "LEMONADE", ko: "레모네이드", mean: "레모네이드", icon: "🍋" },
+        { w: "LIGHTHOUSE", ko: "라이트하우스", mean: "등대", icon: "🗼" },
+        { w: "NEIGHBOR", ko: "네이버", mean: "이웃", icon: "🏘️" },
+        { w: "NOODLES", ko: "누들스", mean: "국수", icon: "🍜" },
+        { w: "ORCHESTRA", ko: "오케스트라", mean: "관현악단", icon: "🎻" },
+        { w: "OVEN", ko: "오븐", mean: "오븐", icon: "♨️" },
+        { w: "PAJAMAS", ko: "파자마스", mean: "잠옷", icon: "👚" },
+        { w: "PICTURE", ko: "픽처", mean: "그림·사진", icon: "🖼️" },
+        { w: "POSTCARD", ko: "포스트카드", mean: "엽서", icon: "💌" },
+        { w: "PYRAMID", ko: "피라미드", mean: "피라미드", icon: "🛕" },
+        { w: "QUARTER", ko: "쿼터", mean: "4분의 1", icon: "🪙" },
+        { w: "REFRIGERATOR", ko: "리프리저레이터", mean: "냉장고", icon: "🧊" },
+        { w: "SCHEDULE", ko: "스케줄", mean: "일정", icon: "📅" },
+        { w: "SCIENCE", ko: "사이언스", mean: "과학", icon: "🧪" },
+        { w: "SEASON", ko: "시즌", mean: "계절", icon: "🍂" },
+        { w: "SHAMPOO", ko: "샴푸", mean: "샴푸", icon: "🧴" },
+        { w: "SHOULDER", ko: "숄더", mean: "어깨", icon: "🧍" },
+        { w: "SIDEWALK", ko: "사이드워크", mean: "인도", icon: "🚶" },
+        { w: "SIGNATURE", ko: "시그니처", mean: "서명", icon: "✍️" },
+        { w: "SILENCE", ko: "사일런스", mean: "조용함", icon: "🤫" },
+        { w: "SKELETON", ko: "스켈레톤", mean: "해골·뼈대", icon: "🦴" },
+        { w: "SNORKEL", ko: "스노클", mean: "물놀이 숨대롱", icon: "🤿" },
+        { w: "SNOWMAN", ko: "스노우맨", mean: "눈사람", icon: "⛄" },
+        { w: "SOUVENIR", ko: "수버니어", mean: "기념품", icon: "🎁" },
+        { w: "STAIRCASE", ko: "스테어케이스", mean: "계단", icon: "🪜" },
+        { w: "STATIONERY", ko: "스테이셔너리", mean: "문구류", icon: "📎" },
+        { w: "SUBMARINE", ko: "서브마린", mean: "잠수함", icon: "🚢" },
+        { w: "SYMPHONY", ko: "심포니", mean: "교향곡", icon: "🎶" },
+        { w: "TELEPHONE", ko: "텔레폰", mean: "전화기", icon: "☎️" },
+        { w: "THUNDER", ko: "썬더", mean: "천둥", icon: "⛈️" },
+        { w: "TOOTHPASTE", ko: "투스페이스트", mean: "치약", icon: "🪥" },
+        { w: "TREASURE", ko: "트레저", mean: "보물", icon: "💎" },
+        { w: "UNICORN", ko: "유니콘", mean: "유니콘", icon: "🦄" },
+        { w: "UNIFORM", ko: "유니폼", mean: "제복", icon: "👕" },
+        { w: "UNIVERSE", ko: "유니버스", mean: "우주", icon: "🌌" },
+        { w: "USEFUL", ko: "유스풀", mean: "유용하다", icon: "👍" },
+        { w: "VEGETABLE", ko: "베지터블", mean: "채소", icon: "🥦" },
+        { w: "VILLAGE", ko: "빌리지", mean: "마을", icon: "🏘️" },
+        { w: "VITAMIN", ko: "비타민", mean: "비타민", icon: "💊" },
+        { w: "WATERFALL", ko: "워터폴", mean: "폭포", icon: "🌊" },
+        { w: "WEATHER", ko: "웨더", mean: "날씨", icon: "⛅" },
+        { w: "WEEKEND", ko: "위켄드", mean: "주말", icon: "🎉" },
+        { w: "WHISTLE", ko: "휘슬", mean: "호루라기", icon: "🪈" },
+        { w: "WINDOW", ko: "윈도우", mean: "창문", icon: "🪟" },
+        { w: "WORKOUT", ko: "워크아웃", mean: "운동", icon: "🏋️" },
+        { w: "WRISTWATCH", ko: "리스트와치", mean: "손목시계", icon: "⌚" },
+        { w: "XYLOPHONE", ko: "자일로폰", mean: "실로폰", icon: "🎵" },
+        { w: "ZUCCHINI", ko: "주키니", mean: "애호박", icon: "🥒" },
+        { w: "GNOME", ko: "놈", mean: "요정", icon: "🧝" },
+        { w: "HYMN", ko: "힘", mean: "찬송가", icon: "🎵" },
+        { w: "LYRIC", ko: "리릭", mean: "가사", icon: "🎶" },
+        { w: "MYSTERY", ko: "미스터리", mean: "수수께끼", icon: "🕵️" },
+        { w: "OSTRICH", ko: "오스트리치", mean: "타조", icon: "🦤" },
+        { w: "UKULELE", ko: "우쿨렐레", mean: "우쿨렐레", icon: "🎸" },
+        { w: "UTILITY", ko: "유틸리티", mean: "공공시설", icon: "🛠️" }
+      ]
+    };
+
+    const ROUND_SIZE = 10;
+    let quizDiff = "easy";
+    let quizMode = "en2ko"; // "en2ko" | "ko2en"
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizCorrectCount = 0;
+    let quizStreak = 0;
+    let quizBestStreak = 0;
+    let quizAnswered = false;
+
+    const quizMenuView = document.getElementById("quiz-menu-view");
+    const quizPlayView = document.getElementById("quiz-play-view");
+    const quizResultView = document.getElementById("quiz-result-view");
+
+    document.querySelectorAll(".diff-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        quizDiff = btn.dataset.diff;
+        document.querySelectorAll(".diff-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function launchConfetti(streak) {
+      const msgMap = {
+        3: "👏 3연속 정답! 정말 잘하세요!",
+        5: "🌟 5연속 정답! 대단하세요!",
+        7: "🔥 7연속 정답! 실력이 쑥쑥!",
+        10: "👑 10문제 올클리어! 최고예요!"
+      };
+      const banner = document.createElement("div");
+      banner.className = "celebrate-banner";
+      banner.textContent = msgMap[streak] || `🎉 ${streak}연속 정답!`;
+      document.body.appendChild(banner);
+      setTimeout(() => banner.remove(), 2200);
+
+      const colors = ["#F59E0B", "#EC4899", "#10B981", "#3B82F6", "#8B5CF6", "#EF4444"];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = (Math.random() * 100) + "vw";
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (1.2 + Math.random() * 1.1) + "s";
+        p.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2600);
+      }
+    }
+
+    function renderQuizIcon(icon, word) {
+      const omUrl = `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${toOpenMojiCode(icon)}.svg`;
+      const twUrl = `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${toTwemojiCode(icon)}.svg`;
+      return `<div class="word-icon"><img src="${omUrl}" alt="${word}" referrerpolicy="no-referrer" data-fallback="${twUrl}" data-emoji="${icon}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji;}" /></div>`;
+    }
+
+    function startQuizRound(mode) {
+      quizMode = mode;
+      const pool = QUIZ_BANK[quizDiff];
+      quizQuestions = shuffle(pool).slice(0, ROUND_SIZE);
+      quizIdx = 0;
+      quizCorrectCount = 0;
+      quizStreak = 0;
+      quizBestStreak = 0;
+      quizMenuView.classList.add("hidden");
+      quizResultView.classList.add("hidden");
+      quizPlayView.classList.remove("hidden");
+      showQuizQuestion();
+    }
+
+    function showQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      const pool = QUIZ_BANK[quizDiff];
+      const distractors = shuffle(pool.filter(x => x.w !== q.w)).slice(0, 3);
+      const choices = shuffle([q, ...distractors]);
+
+      document.getElementById("quizProgress").textContent = `${quizIdx + 1} / ${ROUND_SIZE}`;
+      document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}연속`;
+      document.getElementById("quizIcon").innerHTML = renderQuizIcon(q.icon, q.w);
+      document.getElementById("quizPrompt").textContent = quizMode === "en2ko" ? q.w : q.ko;
+      document.getElementById("quizMeaning").textContent = `뜻: ${q.mean}`;
+
+      const fb = document.getElementById("quizFeedback");
+      const nextBtn = document.getElementById("quizNextBtn");
+      const speakRow = document.getElementById("quizSpeakRow");
+      const bdEl = document.getElementById("quizBreakdown");
+      fb.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      speakRow.classList.add("hidden");
+      bdEl.classList.add("hidden");
+      bdEl.innerHTML = "";
+      nextBtn.textContent = quizIdx === ROUND_SIZE - 1 ? "결과 보기 ▶" : "다음 문제 ▶";
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = "";
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = quizMode === "en2ko" ? c.ko : c.w;
+        btn.addEventListener("click", () => handleQuizAnswer(btn, c, q));
+        optsEl.appendChild(btn);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleQuizAnswer(btn, chosen, q) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isOk = chosen.w === q.w;
+      const allBtns = document.querySelectorAll("#quizOptions .opt-btn");
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const targetLabel = quizMode === "en2ko" ? q.ko : q.w;
+        if (b.textContent === targetLabel) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("hidden", "ok", "no");
+
+      if (isOk) {
+        quizCorrectCount++;
+        quizStreak++;
+        if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+        fb.classList.add("ok");
+        fb.textContent = `⭕ 정답이에요!  ${q.w} = ${q.ko} (${q.mean})`;
+        if ([3, 5, 7, 10].includes(quizStreak)) launchConfetti(quizStreak);
+      } else {
+        quizStreak = 0;
+        btn.classList.add("wrong");
+        fb.classList.add("no");
+        fb.textContent = `아쉬워요! 정답은 ${q.w} (${q.ko} · ${q.mean})`;
+      }
+
+      const bdEl = document.getElementById("quizBreakdown");
+      bdEl.innerHTML = renderBreakdownHtml(q.w, "word-tab");
+      bdEl.classList.remove("hidden");
+      document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}연속`;
+      document.getElementById("quizSpeakRow").classList.remove("hidden");
+      document.getElementById("quizNextBtn").classList.remove("hidden");
+      speak(q.w, 0.85);
+    }
+
+    document.getElementById("startEnToKoBtn").addEventListener("click", () => startQuizRound("en2ko"));
+    document.getElementById("startKoToEnBtn").addEventListener("click", () => startQuizRound("ko2en"));
+    document.getElementById("quizSpeakNormal").addEventListener("click", () => speak(quizQuestions[quizIdx].w, 0.9));
+    document.getElementById("quizSpeakSlow").addEventListener("click", () => speak(quizQuestions[quizIdx].w, 0.55));
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      if (quizIdx < ROUND_SIZE - 1) {
+        quizIdx++;
+        showQuizQuestion();
+      } else {
+        const acc = Math.round((quizCorrectCount / ROUND_SIZE) * 100);
+        document.getElementById("resultAccuracy").textContent = `${acc}%`;
+        document.getElementById("resultDetail").textContent = `${ROUND_SIZE}문제 중 ${quizCorrectCount}개 맞히셨어요 · 최고 ${quizBestStreak}연속!`;
+        quizPlayView.classList.add("hidden");
+        quizResultView.classList.remove("hidden");
+        if (acc >= 80) launchConfetti(10);
+      }
+    });
+    document.getElementById("quizContinueBtn").addEventListener("click", () => startQuizRound(quizMode));
+    document.getElementById("quizQuitBtn").addEventListener("click", () => {
+      quizPlayView.classList.add("hidden");
+      quizMenuView.classList.remove("hidden");
+    });
+    // Render Wordbook Tab lazily on first open (all 540 quiz words sorted A-Z)
+    let wordbookRendered = false;
+    function renderWordbook() {
+      wordbookRendered = true;
+      const allWords = [
+        ...QUIZ_BANK.easy,
+        ...QUIZ_BANK.normal,
+        ...QUIZ_BANK.hard
+      ].sort((a, b) => a.w.localeCompare(b.w));
+
+      const grouped = {};
+      allWords.forEach(item => {
+        const ch = item.w[0].toUpperCase();
+        if (!grouped[ch]) grouped[ch] = [];
+        grouped[ch].push(item);
+      });
+
+      const rail = document.getElementById("wbRail");
+      const list = document.getElementById("wbList");
+      rail.innerHTML = "";
+      list.innerHTML = "";
+
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      letters.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const items = grouped[ch] || [];
+        btn.className = "wb-rail-btn" + (items.length ? "" : " empty");
+        btn.textContent = ch;
+        if (items.length) {
+          btn.addEventListener("click", () => {
+            const hdr = document.getElementById(`wb-sec-${ch}`);
+            if (hdr) hdr.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        } else {
+          btn.disabled = true;
+        }
+        rail.appendChild(btn);
+
+        if (!items.length) return;
+
+        const hdr = document.createElement("div");
+        hdr.id = `wb-sec-${ch}`;
+        hdr.className = "wb-section-header";
+        hdr.textContent = `${ch} (${items.length})`;
+        list.appendChild(hdr);
+
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "wb-card";
+          const omUrl = `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${toOpenMojiCode(item.icon)}.svg`;
+          const twUrl = `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${toTwemojiCode(item.icon)}.svg`;
+          card.innerHTML = `
+            <div class="wb-card-top">
+              <div class="word-title-wrap">
+                <div class="word-icon"><img src="${omUrl}" alt="${item.w}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${twUrl}" data-emoji="${item.icon}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji;}" /></div>
+                <div>
+                  <div class="ex-word">${item.w}</div>
+                  <div class="ex-sub">${item.ko} · ${item.mean}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="ex-play btn-wb-n" style="padding:9px 11px; font-size:calc(15px * var(--scale));">🔊</button>
+                <button type="button" class="ex-play btn-wb-s" style="padding:9px 11px; font-size:calc(15px * var(--scale)); background:var(--accent);">🐢</button>
+              </div>
+            </div>
+            ${renderBreakdownHtml(item.w, "word-tab")}
+          `;
+          const [bn, bs] = card.querySelectorAll("button");
+          bn.addEventListener("click", () => speak(item.w, 0.9));
+          bs.addEventListener("click", () => speak(item.w, 0.55));
+          list.appendChild(card);
+        });
+      });
+    }
+
+    document.getElementById("quizMenuAgainBtn").addEventListener("click", () => {
+      quizResultView.classList.add("hidden");
+      quizMenuView.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
