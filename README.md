@@ -42,7 +42,7 @@ android/                                 # 안드로이드 WebView 래퍼 프로
 
 `main` 브랜치에 push하거나 **Actions → Build Android APK → Run workflow**를 실행하면
 GitHub Actions가 `index.html`을 `android/app/src/main/assets/`로 복사한 뒤 Gradle로 APK를 빌드하고,
-[`v1.0.0` Release](https://github.com/sunstar04/halmoni-phonics/releases)에 `halmoni-phonics.apk`를 업로드합니다.
+[`v1.0.0` Release](https://github.com/sunstar04/halmoni-phonics/releases/tag/v1.0.0)에 `halmoni-phonics.apk`를 업로드합니다(현재 워크플로 태그는 `v1.0.0`으로 고정되어 있어, 새 버전 APK는 `v1.0.1` Release에 별도 업로드).
 
 - 패키지명: `com.minsang.halmoniphonics`
 - 앱 이름: `할머니 영어 첫걸음`

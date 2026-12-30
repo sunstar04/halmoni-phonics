@@ -330,11 +330,18 @@
       color: #FFFFFF;
       border: none;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 12px 10px;
       font-size: calc(17px * var(--scale));
       font-weight: 800;
-      white-space: nowrap;
+      line-height: 1.25;
+      white-space: normal;
+      text-align: center;
+      overflow-wrap: anywhere;
       cursor: pointer;
+    }
+
+    .ex-play.ex-slow {
+      background: var(--accent);
     }
 
     .word-icon {
@@ -364,14 +371,34 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+      width: 100%;
+    }
+
+    .word-title-wrap > .word-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .example-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
       width: 100%;
+    }
+
+    .ex-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .ex-actions .ex-play {
+      width: 100%;
+      min-width: 0;
     }
 
     .example-card {
@@ -411,6 +438,12 @@
       padding: 2px 8px;
       text-align: center;
       flex-shrink: 0;
+    }
+
+    .bd-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .bd-val {
@@ -462,6 +495,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .item-symbol {
@@ -579,10 +613,10 @@
 
     .wb-card-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      width: 100%;
     }
 
     .wb-card .ex-word {
@@ -1759,7 +1793,7 @@
       const rows = parts.map(([k, v, note]) => `
         <div class="bd-row">
           <span class="bd-key">${k}</span>
-          <span><span class="bd-val">${v}</span><span class="bd-note"> · ${note}</span></span>
+          <span class="bd-text"><span class="bd-val">${v}</span><span class="bd-note"> · ${note}</span></span>
         </div>
       `).join("");
       return `<div class="bd-box ${extraClass}">${rows}</div>`;
@@ -1931,14 +1965,14 @@
           <div class="example-top">
             <div class="word-title-wrap">
               ${renderIconHtml(ex.w)}
-              <div>
+              <div class="word-text">
                 <div class="ex-word">${ex.w}</div>
                 <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
               </div>
             </div>
-            <div style="display:flex; gap:6px;">
+            <div class="ex-actions">
               <button type="button" class="ex-play btn-ex-normal">🔊 듣기</button>
-              <button type="button" class="ex-play btn-ex-slow" style="background:var(--accent);">🐢</button>
+              <button type="button" class="ex-play ex-slow btn-ex-slow">🐢 천천히</button>
             </div>
           </div>
           ${renderBreakdownHtml(ex.w)}
@@ -1967,14 +2001,14 @@
           <div class="example-top">
             <div class="word-title-wrap">
               ${renderIconHtml(ex.w)}
-              <div>
+              <div class="word-text">
                 <div class="ex-word">${ex.w}</div>
                 <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
               </div>
             </div>
-            <div style="display:flex; gap:6px;">
+            <div class="ex-actions">
               <button type="button" class="ex-play btn-ex-normal">🔊 듣기</button>
-              <button type="button" class="ex-play btn-ex-slow" style="background:var(--accent);">🐢</button>
+              <button type="button" class="ex-play ex-slow btn-ex-slow">🐢 천천히</button>
             </div>
           </div>
           ${renderBreakdownHtml(ex.w)}
@@ -3012,14 +3046,14 @@
             <div class="wb-card-top">
               <div class="word-title-wrap">
                 <div class="word-icon"><img src="${omUrl}" alt="${item.w}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${twUrl}" data-emoji="${item.icon}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji;}" /></div>
-                <div>
+                <div class="word-text">
                   <div class="ex-word">${item.w}</div>
                   <div class="ex-sub">${item.ko} · ${item.mean}</div>
                 </div>
               </div>
-              <div style="display:flex; gap:5px;">
-                <button type="button" class="ex-play btn-wb-n" style="padding:9px 11px; font-size:calc(15px * var(--scale));">🔊</button>
-                <button type="button" class="ex-play btn-wb-s" style="padding:9px 11px; font-size:calc(15px * var(--scale)); background:var(--accent);">🐢</button>
+              <div class="ex-actions">
+                <button type="button" class="ex-play btn-wb-n">🔊 듣기</button>
+                <button type="button" class="ex-play ex-slow btn-wb-s">🐢 천천히</button>
               </div>
             </div>
             ${renderBreakdownHtml(item.w, "word-tab")}
