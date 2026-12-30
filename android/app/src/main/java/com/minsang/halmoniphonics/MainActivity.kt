@@ -15,7 +15,9 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -46,6 +48,17 @@ class MainActivity : Activity() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
+    @Volatile
+    private var remoteFinished: Boolean = false
+
+    @Volatile
+    private var usingFallback: Boolean = false
+
+    // If the remote page (GitHub Pages) does not finish loading in time, fall back to the bundled copy.
+    private val remoteTimeout = Runnable {
+        if (!remoteFinished && !usingFallback) fallbackToAsset()
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,7 +82,10 @@ class MainActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val uri: Uri = request.url
-                    if (uri.scheme == "file") return false // keep bundled assets in-app
+                    val scheme = uri.scheme.orEmpty()
+                    val host = uri.host.orEmpty()
+                    if (scheme == "file") return false // keep bundled assets in-app
+                    if (scheme == "https" && (host == REMOTE_HOST || host == "www." + REMOTE_HOST)) return false // keep the GitHub Pages app in-app
                     // Open external links (if any) in the device browser
                     return try {
                         startActivity(Intent(Intent.ACTION_VIEW, uri))
@@ -78,15 +94,58 @@ class MainActivity : Activity() {
                         true
                     }
                 }
+
+                override fun onPageFinished(view: WebView, url: String?) {
+                    super.onPageFinished(view, url)
+                    if (url != null && url.startsWith(REMOTE_URL)) {
+                        remoteFinished = true
+                        mainHandler.removeCallbacks(remoteTimeout)
+                    }
+                }
+
+                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                    super.onReceivedError(view, request, error)
+                    // Network error / offline: show the bundled offline copy instead.
+                    if (request.isForMainFrame) fallbackToAsset()
+                }
+
+                override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: WebResourceResponse) {
+                    super.onReceivedHttpError(view, request, errorResponse)
+                    if (request.isForMainFrame && errorResponse.statusCode >= 400) fallbackToAsset()
+                }
             }
             webChromeClient = WebChromeClient()
             addJavascriptInterface(TtsBridge(), "AndroidTTS")
         }
 
         setContentView(webView)
-        webView.loadUrl("file:///android_asset/index.html")
+        loadApp()
 
         enterFullscreen()
+    }
+
+    // ------------------------------------------------------------ Loading ---
+
+    /**
+     * Always try the live GitHub Pages HTML first, so editing index.html on GitHub
+     * updates the app without rebuilding the APK. A timestamp query bypasses the
+     * GitHub Pages / WebView cache. Offline (or on error/timeout) we fall back to
+     * the bundled file:///android_asset/index.html.
+     */
+    private fun loadApp() {
+        remoteFinished = false
+        usingFallback = false
+        webView.loadUrl("$REMOTE_URL?t=${System.currentTimeMillis()}")
+        mainHandler.removeCallbacks(remoteTimeout)
+        mainHandler.postDelayed(remoteTimeout, REMOTE_TIMEOUT_MS)
+    }
+
+    private fun fallbackToAsset() {
+        if (usingFallback) return
+        usingFallback = true
+        mainHandler.removeCallbacks(remoteTimeout)
+        webView.stopLoading()
+        webView.loadUrl(ASSET_URL)
     }
 
     // ---------------------------------------------------------------- TTS ---
@@ -195,5 +254,9 @@ class MainActivity : Activity() {
 
     companion object {
         private const val UTTERANCE_ID = "halmoni-phonics-tts"
+        private const val REMOTE_URL = "https://sunstar04.github.io/halmoni-phonics/"
+        private const val REMOTE_HOST = "sunstar04.github.io"
+        private const val ASSET_URL = "file:///android_asset/index.html"
+        private const val REMOTE_TIMEOUT_MS = 10000L
     }
 }

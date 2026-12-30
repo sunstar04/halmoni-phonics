@@ -318,6 +318,23 @@
       letter-spacing: 0.5px;
     }
 
+    .ex-word-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 10px;
+      min-width: 0;
+    }
+
+    .ex-lower {
+      font-size: calc(22px * var(--scale));
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
     .ex-sub {
       font-size: calc(18px * var(--scale));
       font-weight: 700;
@@ -623,6 +640,10 @@
       font-size: calc(22px * var(--scale));
     }
 
+    .wb-card .ex-lower {
+      font-size: calc(18px * var(--scale));
+    }
+
     .wb-card .word-icon {
       width: calc(52px * var(--scale));
       height: calc(52px * var(--scale));
@@ -782,6 +803,28 @@
       color: var(--primary-dark);
       letter-spacing: 1px;
       margin: 2px 0 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .quiz-word-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.05;
+    }
+
+    .quiz-word-pair .quiz-upper,
+    .quiz-word-pair .quiz-lower {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .quiz-word-pair .quiz-lower {
+      font-size: 0.62em;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1px;
     }
 
     .quiz-meaning {
@@ -810,10 +853,40 @@
       padding: 18px 10px;
       font-size: calc(22px * var(--scale));
       font-weight: 900;
+      line-height: 1.2;
       color: var(--text);
+      overflow-wrap: anywhere;
       cursor: pointer;
       box-shadow: 0 4px 0 #E6DFD1;
       transition: transform 0.08s ease;
+    }
+
+    .opt-word {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .opt-word .opt-upper,
+    .opt-word .opt-lower {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .opt-word .opt-lower {
+      font-size: 0.68em;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .opt-btn.correct .opt-lower {
+      color: #14532D;
+    }
+
+    .opt-btn.wrong .opt-lower {
+      color: #7F1D1D;
     }
 
     .opt-btn:active {
@@ -845,6 +918,7 @@
       border-radius: 16px;
       font-size: calc(19px * var(--scale));
       font-weight: 800;
+      overflow-wrap: anywhere;
     }
 
     .quiz-feedback.ok {
@@ -966,11 +1040,11 @@
           <div class="quiz-label">2. 퀴즈 방식 고르기</div>
           <button type="button" id="startEnToKoBtn" class="mode-btn mode-en">
             <span>🔤 영어 보고 한글 발음 맞추기</span>
-            <small>예: APPLE (사과) → '애플' 고르기</small>
+            <small>예: APPLE · apple (사과) → '애플' 고르기</small>
           </button>
           <button type="button" id="startKoToEnBtn" class="mode-btn mode-ko">
             <span>🇰🇷 한글 발음 보고 영어 맞추기</span>
-            <small>예: 애플 (사과) → 'APPLE' 고르기</small>
+            <small>예: 애플 (사과) → 'APPLE · apple' 고르기</small>
           </button>
         </div>
       </div>
@@ -984,7 +1058,7 @@
 
         <div class="quiz-question-card">
           <div id="quizIcon" class="quiz-icon-wrap"></div>
-          <div id="quizPrompt" class="quiz-prompt">APPLE</div>
+          <div id="quizPrompt" class="quiz-prompt"><span class="quiz-word-pair"><span class="quiz-upper">APPLE</span><span class="quiz-lower">apple</span></span></div>
           <div><span id="quizMeaning" class="quiz-meaning">뜻: 사과</span></div>
 
           <div id="quizSpeakRow" class="speak-row hidden" style="margin:12px 0 4px;">
@@ -1966,7 +2040,10 @@
             <div class="word-title-wrap">
               ${renderIconHtml(ex.w)}
               <div class="word-text">
-                <div class="ex-word">${ex.w}</div>
+                <div class="ex-word-pair">
+                  <span class="ex-word">${ex.w}</span>
+                  <span class="ex-lower">${ex.w.toLowerCase()}</span>
+                </div>
                 <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
               </div>
             </div>
@@ -2002,7 +2079,10 @@
             <div class="word-title-wrap">
               ${renderIconHtml(ex.w)}
               <div class="word-text">
-                <div class="ex-word">${ex.w}</div>
+                <div class="ex-word-pair">
+                  <span class="ex-word">${ex.w}</span>
+                  <span class="ex-lower">${ex.w.toLowerCase()}</span>
+                </div>
                 <div class="ex-sub">${ex.ko} · ${ex.mean}</div>
               </div>
             </div>
@@ -2903,7 +2983,12 @@
       document.getElementById("quizProgress").textContent = `${quizIdx + 1} / ${ROUND_SIZE}`;
       document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}연속`;
       document.getElementById("quizIcon").innerHTML = renderQuizIcon(q.icon, q.w);
-      document.getElementById("quizPrompt").textContent = quizMode === "en2ko" ? q.w : q.ko;
+      const promptEl = document.getElementById("quizPrompt");
+      if (quizMode === "en2ko") {
+        promptEl.innerHTML = `<span class="quiz-word-pair"><span class="quiz-upper">${q.w}</span><span class="quiz-lower">${q.w.toLowerCase()}</span></span>`;
+      } else {
+        promptEl.textContent = q.ko;
+      }
       document.getElementById("quizMeaning").textContent = `뜻: ${q.mean}`;
 
       const fb = document.getElementById("quizFeedback");
@@ -2923,7 +3008,12 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opt-btn";
-        btn.textContent = quizMode === "en2ko" ? c.ko : c.w;
+        btn.dataset.word = c.w;
+        if (quizMode === "en2ko") {
+          btn.textContent = c.ko;
+        } else {
+          btn.innerHTML = `<span class="opt-word"><span class="opt-upper">${c.w}</span><span class="opt-lower">${c.w.toLowerCase()}</span></span>`;
+        }
         btn.addEventListener("click", () => handleQuizAnswer(btn, c, q));
         optsEl.appendChild(btn);
       });
@@ -2938,8 +3028,8 @@
       const allBtns = document.querySelectorAll("#quizOptions .opt-btn");
       allBtns.forEach(b => {
         b.disabled = true;
-        const targetLabel = quizMode === "en2ko" ? q.ko : q.w;
-        if (b.textContent === targetLabel) b.classList.add("correct");
+        const isTarget = quizMode === "en2ko" ? b.textContent === q.ko : b.dataset.word === q.w;
+        if (isTarget) b.classList.add("correct");
       });
 
       const fb = document.getElementById("quizFeedback");
@@ -2950,13 +3040,13 @@
         quizStreak++;
         if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
         fb.classList.add("ok");
-        fb.textContent = `⭕ 정답이에요!  ${q.w} = ${q.ko} (${q.mean})`;
+        fb.textContent = `⭕ 정답이에요!  ${q.w} · ${q.w.toLowerCase()} = ${q.ko} (${q.mean})`;
         if ([3, 5, 7, 10].includes(quizStreak)) launchConfetti(quizStreak);
       } else {
         quizStreak = 0;
         btn.classList.add("wrong");
         fb.classList.add("no");
-        fb.textContent = `아쉬워요! 정답은 ${q.w} (${q.ko} · ${q.mean})`;
+        fb.textContent = `아쉬워요! 정답은 ${q.w} · ${q.w.toLowerCase()} (${q.ko} · ${q.mean})`;
       }
 
       const bdEl = document.getElementById("quizBreakdown");
@@ -3047,7 +3137,10 @@
               <div class="word-title-wrap">
                 <div class="word-icon"><img src="${omUrl}" alt="${item.w}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${twUrl}" data-emoji="${item.icon}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentNode.textContent=this.dataset.emoji;}" /></div>
                 <div class="word-text">
-                  <div class="ex-word">${item.w}</div>
+                  <div class="ex-word-pair">
+                    <span class="ex-word">${item.w}</span>
+                    <span class="ex-lower">${item.w.toLowerCase()}</span>
+                  </div>
                   <div class="ex-sub">${item.ko} · ${item.mean}</div>
                 </div>
               </div>
